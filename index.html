@@ -143,6 +143,26 @@ button.file{width:100%;font:inherit;font-size:12.5px;color:inherit;text-align:le
 .viewer-body pre{margin:0;padding:18px 20px;overflow:auto;width:100%;height:100%;background:#fff;font:13px/1.7 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word;color:#22303f}
 .pdfwrap{overflow:auto;width:100%;height:100%;background:#e8eef5;padding:14px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .pdfwrap canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 8px 22px rgba(16,36,58,.18);border-radius:2px}
+.mdbody{width:100%;height:100%;overflow:auto;background:#fff;padding:24px 30px;color:#20303f;font-size:14.5px;line-height:1.7}
+.mdbody h1,.mdbody h2,.mdbody h3,.mdbody h4,.mdbody h5,.mdbody h6{color:#10243a;line-height:1.3;margin:22px 0 10px}
+.mdbody h1{font-size:26px;border-bottom:1px solid #e3eaf2;padding-bottom:8px;margin-top:6px}
+.mdbody h2{font-size:21px;border-bottom:1px solid #eef3f8;padding-bottom:6px}
+.mdbody h3{font-size:17.5px}
+.mdbody p{margin:10px 0}
+.mdbody ul,.mdbody ol{margin:10px 0 10px 22px;padding:0}
+.mdbody li{margin:4px 0}
+.mdbody code{background:#eef3f8;color:#0f4b73;padding:1.5px 5px;border-radius:5px;font:12.5px/1.5 Consolas,"Courier New",monospace}
+.mdbody pre.mdcode{background:#0f2133;color:#dce9f5;padding:14px 16px;border-radius:10px;overflow:auto;margin:12px 0;width:auto;height:auto;max-width:100%;white-space:pre;display:block}
+.mdbody pre.mdcode code{background:none;color:inherit;padding:0;font-size:12.5px;white-space:pre}
+.mdbody blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid #6fb3d2;background:#f2f8fc;color:#3d5064;border-radius:0 8px 8px 0}
+.mdbody hr{border:0;border-top:1px solid #e3eaf2;margin:20px 0}
+.mdbody a{color:#1769aa;font-weight:600}
+.tablewrap{overflow:auto;margin:12px 0}
+.mdbody table,.sheetwrap table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+.mdbody th,.sheetwrap th{background:#eaf1f7;color:#163a59;text-align:left;font-weight:800}
+.mdbody th,.mdbody td,.sheetwrap th,.sheetwrap td{padding:8px 10px;border:1px solid #dbe3ec;vertical-align:top}
+.sheetwrap{width:100%;height:100%;overflow:auto;background:#fff;padding:16px}
+.sheetwrap h4{margin:16px 0 8px;color:#10243a;font-size:14px}
 .pdfnote{font-size:12px;color:#5d6c7c;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .viewer-msg{margin:auto;text-align:center;color:#617184;font-size:13.5px;padding:24px;max-width:460px;line-height:1.65}
 .viewer-foot{padding:10px 18px;font-size:11.5px;color:#7d8b9a;border-top:1px solid var(--line);background:#fbfdff;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -640,6 +660,262 @@ footer .dash{opacity:.5;margin:0 6px}
     });
   }
 
+
+  /* ============ document preview engines (MD / DOCX / XLSX / CSV) ============ */
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      if (document.querySelector('script[src="' + src + '"]')) return resolve();
+      var sc = document.createElement("script");
+      sc.src = src;
+      sc.onload = function(){ resolve(); };
+      sc.onerror = function(){ reject(new Error("cdn")); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  /* ---- small Markdown -> HTML renderer (no dependency) ---- */
+  function renderMarkdown(src){
+    var lines = String(src).replace(/\r\n?/g, "\n").split("\n");
+    var out = [], i = 0;
+
+    function inline(t){
+      t = esc(t);
+      var codes = [];
+      t = t.replace(/`([^`]+)`/g, function(m, c){ codes.push(c); return "\u0001" + (codes.length - 1) + "\u0001"; });
+      t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function(m, alt, u){
+        return '<a href="' + u.replace(/^\s*javascript:/i, "") + '" target="_blank" rel="noopener">[image: ' + (alt || "image") + ']</a>';
+      });
+      t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m, txt, u){
+        return '<a href="' + u.replace(/^\s*javascript:/i, "") + '" target="_blank" rel="noopener">' + txt + '</a>';
+      });
+      t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      t = t.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+      t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+      t = t.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+      t = t.replace(/\u0001(\d+)\u0001/g, function(m, k){ return "<code>" + codes[+k] + "</code>"; });
+      return t;
+    }
+    function splitRow(l){
+      return l.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(function(c){ return c.trim(); });
+    }
+    function isSep(l){ return /^\s*\|?[\s:|-]*-[\s:|-]*\|?\s*$/.test(l) && l.indexOf("-") >= 0; }
+
+    while (i < lines.length){
+      var line = lines[i];
+
+      /* fenced code */
+      if (/^\s*```/.test(line)){
+        var buf = [];
+        i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])){ buf.push(lines[i]); i++; }
+        i++;
+        out.push('<pre class="mdcode"><code>' + esc(buf.join("\n")) + '</code></pre>');
+        continue;
+      }
+      /* blank */
+      if (!line.trim()){ i++; continue; }
+      /* heading */
+      var h = /^(#{1,6})\s+(.*)$/.exec(line);
+      if (h){ var lv = h[1].length; out.push("<h" + lv + ">" + inline(h[2]) + "</h" + lv + ">"); i++; continue; }
+      /* horizontal rule */
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){ out.push("<hr>"); i++; continue; }
+      /* table */
+      if (line.indexOf("|") >= 0 && i + 1 < lines.length && isSep(lines[i + 1])){
+        var head = splitRow(line);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && lines[i].indexOf("|") >= 0 && lines[i].trim()){ rows.push(splitRow(lines[i])); i++; }
+        var t = '<div class="tablewrap"><table><thead><tr>';
+        head.forEach(function(c){ t += "<th>" + inline(c) + "</th>"; });
+        t += "</tr></thead><tbody>";
+        rows.forEach(function(r){
+          t += "<tr>";
+          r.forEach(function(c){ t += "<td>" + inline(c) + "</td>"; });
+          t += "</tr>";
+        });
+        t += "</tbody></table></div>";
+        out.push(t);
+        continue;
+      }
+      /* blockquote */
+      if (/^\s*>\s?/.test(line)){
+        var q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])){ q.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
+        out.push("<blockquote>" + inline(q.join(" ")) + "</blockquote>");
+        continue;
+      }
+      /* lists */
+      if (/^\s*([-*+]|\d+\.)\s+/.test(line)){
+        var ordered = /^\s*\d+\./.test(line);
+        var items = [];
+        while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])){
+          items.push(lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, ""));
+          i++;
+        }
+        var tag = ordered ? "ol" : "ul";
+        var html = "<" + tag + ">";
+        items.forEach(function(x){ html += "<li>" + inline(x) + "</li>"; });
+        html += "</" + tag + ">";
+        out.push(html);
+        continue;
+      }
+      /* paragraph */
+      var para = [];
+      while (i < lines.length && lines[i].trim() &&
+             !/^\s*```/.test(lines[i]) && !/^(#{1,6})\s+/.test(lines[i]) &&
+             !/^\s*>\s?/.test(lines[i]) && !/^\s*([-*+]|\d+\.)\s+/.test(lines[i])){
+        para.push(lines[i]); i++;
+      }
+      out.push("<p>" + inline(para.join(" ")) + "</p>");
+    }
+    return out.join("\n");
+  }
+
+  /* ---- DOCX: mammoth (CDN) se rich preview, warna built-in text fallback ---- */
+  function docxUnzipDocumentXml(buf){
+    var dv = new DataView(buf.buffer);
+    var eocd = -1, min = Math.max(0, buf.length - 66000);
+    for (var i = buf.length - 22; i >= min; i--){
+      if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("zip");
+    var count = dv.getUint16(eocd + 10, true);
+    var p = dv.getUint32(eocd + 16, true);
+    var target = null;
+    for (var e = 0; e < count; e++){
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = dv.getUint16(p + 10, true);
+      var compSize = dv.getUint32(p + 20, true);
+      var nameLen = dv.getUint16(p + 28, true);
+      var extraLen = dv.getUint16(p + 30, true);
+      var commentLen = dv.getUint16(p + 32, true);
+      var localOff = dv.getUint32(p + 42, true);
+      var name = new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nameLen));
+      if (name === "word/document.xml") target = { method: method, compSize: compSize, localOff: localOff };
+      p += 46 + nameLen + extraLen + commentLen;
+    }
+    if (!target) throw new Error("nodoc");
+    var lo = target.localOff;
+    var lnameLen = dv.getUint16(lo + 26, true), lextraLen = dv.getUint16(lo + 28, true);
+    var start = lo + 30 + lnameLen + lextraLen;
+    var data = buf.subarray(start, start + target.compSize);
+    if (target.method === 0) return Promise.resolve(data);
+    if (!window.DecompressionStream) return Promise.reject(new Error("no-inflate"));
+    var stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+  }
+
+  function docxToHtmlFallback(blob){
+    return blob.arrayBuffer().then(function(ab){
+      return docxUnzipDocumentXml(new Uint8Array(ab));
+    }).then(function(bytes){
+      var xml = new TextDecoder("utf-8").decode(bytes);
+      var unesc = function(t){
+        return t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+                .replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+      };
+      var html = "";
+      xml.split("</w:p>").forEach(function(seg){
+        var txt = "";
+        seg.replace(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g, function(m, t){ txt += t; });
+        txt = unesc(txt).trim();
+        if (txt) html += "<p>" + esc(txt) + "</p>";
+      });
+      return html || "<p>Document khaali lagta hai.</p>";
+    });
+  }
+
+  function showDocx(f, out){
+    var wrap = document.createElement("div");
+    wrap.className = "mdbody";
+    var note = document.createElement("div");
+    note.className = "pdfnote";
+    note.textContent = "Word document load ho raha hai…";
+    wrap.appendChild(note);
+    out(wrap);
+
+    f.blob.arrayBuffer().then(function(ab){
+      return loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.7.2/mammoth.browser.min.js")
+        .then(function(){
+          if (!window.mammoth) throw new Error("no-mammoth");
+          return window.mammoth.convertToHtml({ arrayBuffer: ab });
+        })
+        .then(function(res){
+          note.remove();
+          wrap.innerHTML = res.value || "<p>Document khaali lagta hai.</p>";
+        });
+    }).catch(function(){
+      return docxToHtmlFallback(f.blob).then(function(html){
+        note.remove();
+        wrap.innerHTML = '<div class="pdfnote" style="margin-bottom:14px">Offline preview — formatting simple text me dikh raha hai.</div>' + html;
+      }).catch(function(){
+        note.textContent = "Is .docx ko preview nahi kar paye. Kripya PDF me convert karke upload kijiye.";
+      });
+    });
+  }
+
+  /* ---- CSV -> table ---- */
+  function parseCsv(text){
+    var rows = [], row = [], cur = "", q = false;
+    for (var i = 0; i < text.length; i++){
+      var ch = text[i];
+      if (q){
+        if (ch === '"' && text[i + 1] === '"'){ cur += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cur += ch;
+      } else {
+        if (ch === '"') q = true;
+        else if (ch === ","){ row.push(cur); cur = ""; }
+        else if (ch === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+        else if (ch !== "\r") cur += ch;
+      }
+    }
+    if (cur.length || row.length){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function csvToHtml(text){
+    var rows = parseCsv(text);
+    if (!rows.length) return "<p>File khaali hai.</p>";
+    var html = '<div class="tablewrap"><table><thead><tr>';
+    rows[0].forEach(function(c){ html += "<th>" + esc(c) + "</th>"; });
+    html += "</tr></thead><tbody>";
+    rows.slice(1).forEach(function(r){
+      html += "<tr>";
+      r.forEach(function(c){ html += "<td>" + esc(c) + "</td>"; });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+    return html;
+  }
+
+  /* ---- XLSX -> table (SheetJS) ---- */
+  function showSheet(f, out){
+    var wrap = document.createElement("div");
+    wrap.className = "sheetwrap";
+    var note = document.createElement("div");
+    note.className = "pdfnote";
+    note.textContent = "Spreadsheet load ho raha hai…";
+    wrap.appendChild(note);
+    out(wrap);
+
+    f.blob.arrayBuffer().then(function(ab){
+      return loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")
+        .then(function(){
+          if (!window.XLSX) throw new Error("no-xlsx");
+          var wb = XLSX.read(new Uint8Array(ab), { type: "array" });
+          var html = "";
+          wb.SheetNames.forEach(function(name){
+            var ws = wb.Sheets[name];
+            html += "<h4>" + esc(name) + "</h4>" + XLSX.utils.sheet_to_html(ws, { header: "", footer: "" });
+          });
+          note.remove();
+          wrap.innerHTML = html || "<p>Sheet khaali hai.</p>";
+        });
+    }).catch(function(){
+      note.textContent = "Is spreadsheet ko preview nahi kar paye. PDF me convert karke upload kijiye.";
+    });
+  }
+
   function openViewer(id, idx){
     var it = items.filter(function(x){ return x.id === id; })[0];
     if (!it || !it.files || !it.files[idx]) return;
@@ -720,8 +996,42 @@ footer .dash{opacity:.5;margin:0 6px}
       });
     }
     if (e === "pdf"){ showPdf(); return; }
+    /* markdown -> rendered preview */
+    if (/^(md|markdown|mdown)$/.test(e)){
+      var mdw = document.createElement("div");
+      mdw.className = "mdbody";
+      viewBody.appendChild(mdw);
+      f.blob.text().then(function(txt){ mdw.innerHTML = renderMarkdown(txt); })
+        .catch(function(){ mdw.textContent = "Preview load nahi hua."; });
+      return;
+    }
+    /* word documents */
+    if (e === "docx" || e === "docm" || e === "odt"){ showDocx(f, function(node){ viewBody.appendChild(node); }); return; }
+    if (e === "doc"){
+      /* purane .doc kabhi kabhi asli me docx/rtf/pdf hote hain — sniff karke try karte hain */
+      f.blob.arrayBuffer().then(function(ab){
+        var sig = new Uint8Array(ab.slice(0, 4));
+        if (sig[0] === 0x50 && sig[1] === 0x4B){ showDocx(f, function(n){ viewBody.appendChild(n); }); }
+        else if (sig[0] === 0x25 && sig[1] === 0x50){ showPdf(); }
+        else {
+          showMessage("<b>Purana .doc format browser me preview nahi hota.</b><br><br>Use <b>.docx</b> ya <b>PDF</b> me save karke upload kijiye — phir yahan khul jayega.");
+        }
+      });
+      return;
+    }
+    /* spreadsheets */
+    if (/^(csv|tsv)$/.test(e)){
+      var cw = document.createElement("div");
+      cw.className = "mdbody";
+      viewBody.appendChild(cw);
+      f.blob.text().then(function(txt){ cw.innerHTML = csvToHtml(txt); })
+        .catch(function(){ cw.textContent = "Preview load nahi hua."; });
+      return;
+    }
+    if (/^(xlsx|xlsm|xls|ods)$/.test(e)){ showSheet(f, function(node){ viewBody.appendChild(node); }); return; }
+
     /* text-ish */
-    if (/^(txt|md|markdown|csv|tsv|json|xml|ya?ml|log|ini|cfg|js|css|py|c|cpp|h|java|tex|bib|sh)$/.test(e)){ showText(); return; }
+    if (/^(txt|json|xml|ya?ml|log|ini|cfg|js|css|py|c|cpp|h|java|tex|bib|sh|rtf)$/.test(e)){ showText(); return; }
 
     /* fallback: content sniffing (docx me chhupa PDF ho sakta hai) */
     blobHeadText(f.blob).then(function(head){
@@ -729,11 +1039,10 @@ footer .dash{opacity:.5;margin:0 6px}
       var printable = head.replace(/[\x09\x0A\x0D\x20-\x7E]/g, "");
       if (printable.length <= 4 && head.length){ showText(); return; }
       showMessage(
-        "<b>Is file ka preview browser me possible nahi hai.</b><br><br>" +
-        "<code>" + esc(extOf(f.name) || "file") + "</code> format ko browser render nahi kar sakta " +
-        "(jaise .doc, .docx, .xls, .zip).<br><br>" +
-        "Is file ko <b>PDF</b> me convert karke upload kijiye — phir yahan seedha khul jayegi. " +
-        "Download jaan-boojh kar band rakha gaya hai."
+        "<b>Ye format browser me preview nahi hota.</b><br><br>" +
+        "<code>" + esc(extOf(f.name) || "file") + "</code> — abhi ye formats support hain:<br>" +
+        "<b>PDF · DOCX · MD · TXT · CSV · XLSX · HTML · images</b><br><br>" +
+        "File ko in formats me save karke upload kijiye. (Download jaan-boojh kar band hai.)"
       );
     });
   }
