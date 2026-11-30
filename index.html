@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sahil Maurya — Research WorkBook | Important Links (SCEE)</title>
+<style>
+:root{
+  --navy:#10243a; --navy2:#17436b; --blue:#1769aa; --cyan:#087e8b; --ink:#172536;
+  --muted:#617184; --line:#dbe3ec; --paper:#ffffff; --bg:#f3f6fa; --green:#16845b;
+  --red:#b54a4a; --amber:#b8791a; --shadow:0 12px 34px rgba(16,36,58,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none !important}
+
+/* ---------- LOCK SCREEN ---------- */
+#lock{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;
+  background:radial-gradient(1100px 600px at 15% 0%,#1d5580 0%,#10243a 48%,#0a1826 100%);
+}
+.lock-card{
+  width:100%;max-width:420px;background:#fff;border-radius:18px;padding:30px 26px 26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.42);text-align:center;
+}
+.lock-seal{
+  width:66px;height:66px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#17436b,#087e8b);color:#fff;
+  box-shadow:0 10px 24px rgba(8,126,139,.35);
+}
+.lock-card h1{margin:0 0 4px;font-size:21px;color:var(--navy);letter-spacing:-.3px}
+.lock-card p.sub{margin:0 0 20px;color:var(--muted);font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;font-weight:700}
+.pw-wrap{display:flex;gap:8px}
+.pw-wrap input{
+  flex:1;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font-size:16px;
+  background:#fbfcfe;outline:none;transition:.15s;
+}
+.pw-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.14)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:13px;
+  padding:10px 14px;border-radius:10px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:#f1f6fb;text-decoration:none}
+.btn.primary{background:linear-gradient(140deg,#1769aa,#087e8b);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(23,105,170,.28)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{color:var(--red);border-color:#f0d6d6;background:#fdf4f4}
+.btn.danger:hover{background:#fbe9e9}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+.err{color:var(--red);font-size:12.5px;font-weight:700;margin:10px 0 0;min-height:17px}
+.lock-foot{margin-top:16px;font-size:11px;color:#8b98a8}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;color:#fff;
+  background:rgba(16,36,58,.97);border-bottom:1px solid rgba(255,255,255,.12);
+  backdrop-filter:saturate(140%) blur(6px);
+}
+.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.3px;line-height:1.2}
+.brand small{display:block;color:#a9c4dc;font-size:10.5px;font-weight:600;letter-spacing:1.6px}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff}
+.nav .btn:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:linear-gradient(125deg,#10243a 0%,#17436b 58%,#087e8b 100%);
+  color:#fff;padding:44px 20px 52px;
+}
+.hero-inner{max-width:1180px;margin:auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:2px;
+  font-size:11px;font-weight:800;color:#a9e3ea;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);padding:6px 11px;border-radius:99px;
+}
+.hero h1{margin:14px 0 10px;font-size:clamp(28px,4.6vw,44px);line-height:1.1;letter-spacing:-1.2px}
+.hero p{margin:0;max-width:700px;color:#dfeaf5;font-size:15px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:11px;padding:9px 13px;font-size:12px;color:#eaf3fa;
+}
+.chip b{display:block;font-size:16px;color:#fff}
+
+/* ---------- TOOLBAR ---------- */
+.container{max-width:1180px;margin:0 auto;padding:0 20px 70px}
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px;margin:-26px 0 24px;box-shadow:var(--shadow);position:relative;z-index:5;
+}
+.search{flex:1;min-width:200px;position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:12px;opacity:.5}
+.search input{
+  width:100%;padding:11px 12px 11px 38px;border:1px solid var(--line);border-radius:10px;
+  background:#fbfcfe;font-size:14px;outline:none;
+}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.13)}
+
+/* ---------- GRID / CARDS ---------- */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 15px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:20px;color:var(--navy);letter-spacing:-.3px}
+.section-head .count{font-size:12px;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(16,36,58,.14)}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:#e6f1f8;color:var(--blue);font-weight:800;font-size:11.5px;
+}
+.card h3{margin:0;font-size:16.5px;line-height:1.3;color:var(--navy);word-break:break-word}
+.card .date{font-size:11px;color:#93a1b1;margin-top:2px}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.files{display:flex;flex-direction:column;gap:7px}
+.file{
+  display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;background:#f8fbfd;font-size:12.5px;
+}
+.file:hover{background:#eff6fb}
+.file .ext{
+  flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#fff;
+  background:var(--cyan);border-radius:5px;padding:3px 5px;
+}
+.file .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#2c3e52;font-weight:600}
+.file .fsize{font-size:10.5px;color:#8d9aa9;flex:0 0 auto}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.card-actions .btn{flex:1 1 auto}
+.tools{margin-left:auto;display:flex;gap:5px}
+.iconbtn{
+  width:29px;height:29px;border-radius:8px;border:1px solid var(--line);background:#fbfcfe;
+  display:grid;place-items:center;cursor:pointer;transition:.15s;color:#5a6b7d;
+}
+.iconbtn:hover{background:#eef5fb;border-color:#b9cfe2;color:var(--blue)}
+.iconbtn.del:hover{background:#fdeaea;border-color:#f0cccc;color:var(--red)}
+.pill{
+  display:inline-flex;align-self:flex-start;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  padding:4px 9px;border-radius:99px;background:#eaf7f0;color:#126b49;
+}
+.pill.web{background:#e9f1fb;color:#1769aa}
+.pill.lock{background:#fff3e0;color:#a1640c}
+.lockmsg{
+  display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#8a6212;line-height:1.45;
+  background:#fff8e8;border:1px solid #f0e0b8;border-radius:10px;padding:10px 11px;
+}
+.lockmsg svg{flex:0 0 auto;margin-top:1px}
+.lockrow{display:flex;gap:7px}
+.lockrow input{
+  flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;
+  font-size:13px;background:#fbfcfe;outline:none;font-family:inherit;
+}
+.lockrow input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.12)}
+.lerr{color:var(--red);font-size:11.5px;font-weight:700;min-height:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg-opt{
+  display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;
+  padding:8px 11px;font-size:12.5px;font-weight:700;color:#33465b;background:#fff;cursor:pointer;
+  transition:.15s;
+}
+.seg-opt input{accent-color:#1769aa;margin:0}
+.seg-opt.on{border-color:#9dc3e0;background:#eef6fc;color:#124a72}
+.lockfields{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.empty{
+  text-align:center;padding:52px 20px;border:2px dashed #cfdae6;border-radius:var(--radius);
+  background:#fbfdff;color:var(--muted);
+}
+.empty svg{opacity:.45;margin-bottom:10px}
+.empty b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+
+/* ---------- MODAL ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(10,24,38,.55);display:flex;
+  align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto;
+}
+.modal{
+  width:100%;max-width:620px;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35);
+  overflow:hidden;animation:pop .16s ease-out;
+}
+@keyframes pop{from{transform:translateY(10px) scale(.99);opacity:.6}to{transform:none;opacity:1}}
+.modal-head{
+  position:sticky;top:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;
+  background:linear-gradient(120deg,#10243a,#17436b);color:#fff;
+}
+.modal-head h3{margin:0;font-size:16px}
+.modal-head small{display:block;font-size:11px;color:#a9c4dc;letter-spacing:.6px}
+.xbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:9px;width:32px;height:32px;cursor:pointer;font-size:17px;line-height:1}
+.xbtn:hover{background:rgba(255,255,255,.24)}
+form{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.field{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fcfeff}
+.field.focus{border-color:#9dc3e0;background:#fff}
+.field > label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:.2px}
+.stepn{
+  width:20px;height:20px;border-radius:6px;background:#e6f1f8;color:var(--blue);
+  display:grid;place-items:center;font-size:11px;font-weight:800;flex:0 0 auto;
+}
+.field input[type=text],.field input[type=url],.field input[type=password],.field textarea{
+  width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;
+  background:#fff;outline:none;font-family:inherit;
+}
+.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,105,170,.12)}
+.field textarea{resize:vertical;min-height:62px}
+.hint{margin:6px 0 0;font-size:11.5px;color:#8693a2}
+input[type=file]{
+  width:100%;font-size:12.5px;border:1px dashed #b9c9d8;border-radius:9px;padding:9px;background:#f7fbfe;cursor:pointer;
+}
+input[type=file]::file-selector-button{
+  border:0;background:#1769aa;color:#fff;font-weight:700;font-size:12px;padding:7px 11px;
+  border-radius:7px;margin-right:10px;cursor:pointer;font-family:inherit;
+}
+.picked{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.picked .file{background:#fff}
+.picked .rm{
+  border:0;background:#fdeaea;color:var(--red);border-radius:6px;width:22px;height:22px;
+  cursor:pointer;font-weight:800;line-height:1;flex:0 0 auto;
+}
+.modal-foot{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:2px}
+.warnbox{
+  display:flex;gap:9px;font-size:11.5px;color:#8a6212;background:#fff8e8;border:1px solid #f0e0b8;
+  border-radius:10px;padding:10px 11px;line-height:1.5;
+}
+
+/* ---------- TOAST ---------- */
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,26px);z-index:120;
+  background:#10243a;color:#fff;padding:11px 17px;border-radius:99px;font-size:13px;font-weight:700;
+  box-shadow:0 14px 32px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.22s;
+  max-width:92vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{background:#12694a}
+#toast.bad{background:#a33c3c}
+
+footer{
+  background:#10243a;color:#c3d3e2;text-align:center;padding:22px 18px;font-size:12px;line-height:1.7;
+}
+footer b{color:#fff}
+footer .dash{opacity:.5;margin:0 6px}
+@media(max-width:600px){
+  .hero{padding:32px 16px 46px}
+  .container{padding:0 14px 60px}
+  .grid{grid-template-columns:1fr}
+  .toolbar{padding:11px}
+  .nav{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lock">
+  <div class="lock-card">
+    <div class="lock-seal">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/><circle cx="12" cy="15.7" r="1.3"/>
+      </svg>
+    </div>
+    <h1>Important Links</h1>
+    <p class="sub">Sahil Maurya · Research Scholar · SCEE</p>
+    <form id="lockForm" autocomplete="off">
+      <div class="pw-wrap">
+        <input id="pw" type="password" placeholder="Enter password" aria-label="Password" autofocus>
+        <button class="btn primary" type="submit">Unlock</button>
+      </div>
+      <div class="err" id="lockErr"></div>
+    </form>
+    <div class="lock-foot">Private workspace · Authorised access only</div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <nav class="nav">
+      <div class="brand">IMPORTANT LINKS <small>SAHIL MAURYA · RESEARCH SCHOLAR · SCEE</small></div>
+      <div class="nav-right">
+        <button class="btn sm" id="btnImport" type="button">Import</button>
+        <button class="btn sm" id="btnExport" type="button">Backup</button>
+        <button class="btn sm" id="btnLock" type="button">Lock</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>
+        Resource Library
+      </span>
+      <h1>Important Links</h1>
+      <p>Research links, official references and documents — all collected in one place by <b>Sahil Maurya, Research Scholar (SCEE)</b>. Use <b>Add New</b> to store a name, an official link, one or more documents (PDF / README / DOC / DOCX) and a website.</p>
+      <div class="hero-meta">
+        <div class="chip"><b id="statTotal">0</b>Total links</div>
+        <div class="chip"><b id="statFiles">0</b>Documents</div>
+        <div class="chip"><b id="statWeb">0</b>Websites</div>
+        <div class="chip"><b id="statLock">0</b>Protected</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10243a" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="search" type="text" placeholder="Search by name, link or document…">
+      </div>
+      <button class="btn primary" id="btnAdd" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add New
+      </button>
+    </div>
+
+    <div class="section-head">
+      <h2>All saved entries</h2>
+      <div class="count" id="countLine">0 entries</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1769aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H14l6 6v7.5A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M14 4v6h6"/></svg>
+      <b>Koi entry nahi hai abhi</b>
+      Upar <b style="display:inline">Add New</b> dabaiye aur pehli entry add kijiye.
+    </div>
+  </main>
+
+  <footer>
+    <b>Important Links</b> — Sahil Maurya <span class="dash">|</span> Research Scholar, SCEE
+    <br>Data is saved locally in this browser (IndexedDB). Use <b>Backup</b> to download a safety copy.
+  </footer>
+</div>
+
+<!-- ============ ADD / EDIT MODAL ============ -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Add New</h3>
+        <small>NAAM · LINK · DOCUMENTS · WEBSITE</small>
+      </div>
+      <button class="xbtn" id="btnClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <form id="entryForm" autocomplete="off">
+      <!-- BOX 1 -->
+      <div class="field">
+        <label><span class="stepn">1</span> Name / Title <span style="color:var(--red)">*</span></label>
+        <input id="fName" type="text" placeholder="e.g. SCEE Research Portal" required>
+      </div>
+
+      <!-- BOX 2 -->
+      <div class="field">
+        <label><span class="stepn">2</span> Official Link (any)</label>
+        <input id="fUrl" type="text" placeholder="https://example.com" inputmode="url">
+        <p class="hint">Koi bhi official link — https:// khud lag jayega.</p>
+      </div>
+
+      <!-- BOX 3 -->
+      <div class="field">
+        <label><span class="stepn">3</span> Documents — PDF / README / DOC / DOCX</label>
+        <input id="fFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.rtf,.odt,.csv,.xls,.xlsx,.ppt,.pptx,.zip,.json,.html,.htm,application/pdf,text/*">
+        <p class="hint">Ek file upload kijiye ya ek saath 3 — jitni upload karenge, sabhi save rahengi.</p>
+        <div class="picked" id="pickedFiles"></div>
+      </div>
+
+      <!-- BOX 4 -->
+      <div class="field">
+        <label><span class="stepn">4</span> Website (link, ya index.html file)</label>
+        <input id="fWeb" type="text" placeholder="https://sahilmaurya.github.io/…" inputmode="url">
+        <p class="hint" style="margin-bottom:8px">Neeche se <b>index.html</b> bhi attach kar sakte hain — click karne par site khul jayegi.</p>
+        <input id="fWebFile" type="file" accept=".html,.htm,text/html">
+        <div class="picked" id="pickedWeb"></div>
+      </div>
+
+      <!-- BOX 5 : optional entry password -->
+      <div class="field">
+        <label><span class="stepn">5</span> Password protection (optional)</label>
+        <div class="seg" id="lockSeg">
+          <label class="seg-opt on"><input type="radio" name="lockOn" value="no" checked> No — sab dekh sakte hain</label>
+          <label class="seg-opt"><input type="radio" name="lockOn" value="yes"> Yes — password lagao</label>
+        </div>
+        <div class="lockfields" id="lockFields" hidden>
+          <input id="fLockPw" type="password" placeholder="Entry password (yaad rakhiye)" autocomplete="new-password">
+          <input id="fLockHint" type="text" placeholder="Hint (optional) — e.g. 'SCEE + year'">
+          <p class="hint" style="margin:0">Ye password sirf is entry par lagega — official link, documents aur index.html website sabhi lock ho jayenge. Password sirf hash roop me save hota hai, isliye bhoolne par recover nahi hoga.</p>
+        </div>
+        <p class="hint" id="lockKeepHint" hidden style="margin:6px 0 0">Password blank chhodne par purana password hi rahega.</p>
+      </div>
+
+      <div class="field">
+        <label><span class="stepn">+</span> Note (optional)</label>
+        <textarea id="fNote" placeholder="Chhota description…"></textarea>
+      </div>
+
+      <div class="warnbox">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b8791a" stroke-width="2.2" stroke-linecap="round" style="flex:0 0 auto;margin-top:1px"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>GitHub Pages par server nahi hota, isliye ye data <b>sirf isi browser</b> me save hota hai. Doosre device par le jaane ke liye <b>Backup</b> file download karke wahan <b>Import</b> kar dijiye.</span>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn ghost" id="btnCancel" type="button">Cancel</button>
+        <button class="btn primary" type="submit" id="btnSave">Save entry</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- password gate ---------------- */
+  var SALT = "SM::", PEPPER = "::links";
+  var PASS_HASH = "e9a55d53"; /* hash of the configured password */
+  var SESSION_KEY = "iml_unlocked_v1";
+
+  function hash(s){
+    var x = 2166136261;
+    for (var i = 0; i < s.length; i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); }
+    return (x >>> 0).toString(16);
+  }
+
+  var lockEl = document.getElementById("lock");
+  var appEl  = document.getElementById("app");
+  var lockForm = document.getElementById("lockForm");
+  var pwInput = document.getElementById("pw");
+  var lockErr = document.getElementById("lockErr");
+  var tries = 0;
+
+  function unlock(){
+    try{ sessionStorage.setItem(SESSION_KEY, "1"); }catch(e){}
+    lockEl.hidden = true;
+    appEl.hidden = false;
+    boot();          /* storage se entries load karke render karta hai */
+  }
+  function lockNow(){
+    try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){}
+    appEl.hidden = true;
+    lockEl.hidden = false;
+    pwInput.value = ""; lockErr.textContent = "";
+    closeModal();
+    setTimeout(function(){ pwInput.focus(); }, 60);
+  }
+  function isUnlocked(){
+    try{ return sessionStorage.getItem(SESSION_KEY) === "1"; }catch(e){ return false; }
+  }
+
+  lockForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (hash(SALT + pwInput.value + PEPPER) === PASS_HASH){
+      unlock();
+    } else {
+      tries++;
+      lockErr.textContent = "Galat password. Try again." + (tries >= 3 ? " (" + tries + " attempts)" : "");
+      pwInput.value = "";
+      pwInput.focus();
+    }
+  });
+  document.getElementById("btnLock").addEventListener("click", lockNow);
+
+  /* ---------------- toast ---------------- */
+  var toastEl = document.getElementById("toast"), toastT;
+  function toast(msg, kind){
+    toastEl.textContent = msg;
+    toastEl.className = "show " + (kind || "");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.className = ""; }, 2600);
+  }
+
+  /* ---------------- IndexedDB ---------------- */
+  var DB_NAME = "important_links_db", STORE = "entries", DB_VER = 1;
+  var memFallback = [];   /* used if IndexedDB is unavailable */
+
+  function openDB(){
+    return new Promise(function(resolve, reject){
+      if (!window.indexedDB) return reject(new Error("no-idb"));
+      var req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+      };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror   = function(){ reject(req.error); };
+    });
+  }
+  function dbAll(){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var r = db.transaction(STORE, "readonly").objectStore(STORE).getAll();
+        r.onsuccess = function(){ resolve(r.result || []); };
+        r.onerror   = function(){ reject(r.error); };
+      });
+    });
+  }
+  function dbPut(item){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var r = db.transaction(STORE, "readwrite").objectStore(STORE).put(item);
+        r.onsuccess = function(){ resolve(item); };
+        r.onerror   = function(){ reject(r.error); };
+      });
+    });
+  }
+  function dbDel(id){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var r = db.transaction(STORE, "readwrite").objectStore(STORE).delete(id);
+        r.onsuccess = function(){ resolve(); };
+        r.onerror   = function(){ reject(r.error); };
+      });
+    });
+  }
+  function dbClear(){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var r = db.transaction(STORE, "readwrite").objectStore(STORE).clear();
+        r.onsuccess = function(){ resolve(); };
+        r.onerror   = function(){ reject(r.error); };
+      });
+    });
+  }
+
+  /* ---------------- state ---------------- */
+  var items = [];
+  var query = "";
+  var editingId = null;
+  var pendingFiles = [];      /* doc files chosen in the form */
+  var pendingWebFile = null;  /* index.html chosen in the form */
+
+  var gridEl   = document.getElementById("grid");
+  var emptyEl  = document.getElementById("empty");
+  var countEl  = document.getElementById("countLine");
+  var searchEl = document.getElementById("search");
+
+  function uid(){ return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function normUrl(u){
+    u = (u || "").trim();
+    if (!u) return "";
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+    return u;
+  }
+  function ext(name){
+    var m = /\.([a-z0-9]{1,6})$/i.exec(name || "");
+    return m ? m[1].toUpperCase() : "FILE";
+  }
+  function fsize(b){
+    if (!b && b !== 0) return "";
+    if (b < 1024) return b + " B";
+    if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+    return (b / 1048576).toFixed(2) + " MB";
+  }
+  function fmtDate(ts){
+    try{
+      return new Date(ts).toLocaleDateString("en-GB", { day:"2-digit", month:"short", year:"numeric" });
+    }catch(e){ return ""; }
+  }
+
+  /* ---------------- rendering ---------------- */
+  var urlCache = {};   /* id+idx -> objectURL (kept while page lives) */
+  function blobUrl(key, blob){
+    if (!urlCache[key]) urlCache[key] = URL.createObjectURL(blob);
+    return urlCache[key];
+  }
+
+  function matches(it, q){
+    if (!q) return true;
+    q = q.toLowerCase();
+    var hay = [it.name, it.url, it.webUrl, it.note, it.webFile && it.webFile.name]
+      .concat((it.files || []).map(function(f){ return f.name; }))
+      .join(" ").toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function render(){
+    var list = items.filter(function(it){ return matches(it, query); });
+    list.sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
+
+    /* stats */
+    var totalFiles = items.reduce(function(n, it){ return n + ((it.files || []).length); }, 0);
+    var totalWeb = items.filter(function(it){ return it.webUrl || it.webFile; }).length;
+    document.getElementById("statTotal").textContent = items.length;
+    document.getElementById("statFiles").textContent = totalFiles;
+    document.getElementById("statWeb").textContent = totalWeb;
+    var lockEl2 = document.getElementById("statLock");
+    if (lockEl2) lockEl2.textContent = items.filter(isEntryProtected).length;
+    countEl.textContent = list.length + (list.length === 1 ? " entry" : " entries") +
+      (query ? " (filtered)" : "");
+
+    gridEl.innerHTML = "";
+    emptyEl.hidden = list.length > 0;
+    if (!list.length) return;
+
+    list.forEach(function(it, i){
+      var card = document.createElement("article");
+      card.className = "card";
+      var nn = String(i + 1).padStart(2, "0");
+
+      var lockIco = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/></svg>';
+      var openIco = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7.2a4 4 0 0 1 7.4-2"/></svg>';
+
+      var toolsHtml =
+        '<div class="tools">' +
+          '<button class="iconbtn" data-edit="' + it.id + '" type="button" title="Edit" aria-label="Edit">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>' +
+          '</button>' +
+          '<button class="iconbtn del" data-del="' + it.id + '" type="button" title="Delete" aria-label="Delete">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>' +
+          '</button>' +
+        '</div>';
+
+      /* ---- password protected & still locked ---- */
+      if (!isEntryOpen(it)){
+        card.innerHTML =
+          '<div class="card-top">' +
+            '<div class="num">' + nn + '</div>' +
+            '<div style="min-width:0;flex:1">' +
+              '<h3>' + esc(it.name) + '</h3>' +
+              '<div class="date">' + fmtDate(it.updatedAt || it.createdAt) + '</div>' +
+            '</div>' + toolsHtml +
+          '</div>' +
+          '<span class="pill lock">' + lockIco + 'PASSWORD PROTECTED</span>' +
+          '<div class="lockmsg">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8791a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/></svg>' +
+            '<span>Ye entry password-protected hai. Link, documents aur website dekhne ke liye password daaliye.</span>' +
+          '</div>' +
+          (it.lock && it.lock.hint ? '<p class="note">Hint: ' + esc(it.lock.hint) + '</p>' : '') +
+          '<div class="lockrow">' +
+            '<input type="password" class="unlock-pw" placeholder="Entry password" autocomplete="off">' +
+            '<button class="btn sm primary unlock-btn" type="button" data-unlock="' + it.id + '">Unlock</button>' +
+          '</div>' +
+          '<div class="lerr"></div>';
+        gridEl.appendChild(card);
+        return;
+      }
+
+      var fileHtml = "";
+      (it.files || []).forEach(function(f, fi){
+        fileHtml += '<a class="file" href="' + blobUrl(it.id + ":f" + fi, f.blob) + '" download="' + esc(f.name) + '">' +
+            '<span class="ext">' + esc(ext(f.name)) + '</span>' +
+            '<span class="fname" title="' + esc(f.name) + '">' + esc(f.name) + '</span>' +
+            '<span class="fsize">' + fsize(f.size) + '</span>' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1769aa" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>' +
+          '</a>';
+      });
+
+      var webHtml = "";
+      if (it.webFile && it.webFile.blob){
+        webHtml += '<a class="file" href="' + blobUrl(it.id + ":w", it.webFile.blob) + '" target="_blank" rel="noopener">' +
+            '<span class="ext" style="background:#1769aa">HTML</span>' +
+            '<span class="fname" title="' + esc(it.webFile.name) + '">' + esc(it.webFile.name) + '</span>' +
+            '<span class="fsize">open</span></a>';
+      }
+
+      card.innerHTML =
+        '<div class="card-top">' +
+          '<div class="num">' + nn + '</div>' +
+          '<div style="min-width:0;flex:1">' +
+            '<h3>' + esc(it.name) + '</h3>' +
+            '<div class="date">' + fmtDate(it.updatedAt || it.createdAt) + '</div>' +
+          '</div>' + toolsHtml +
+        '</div>' +
+        (isEntryProtected(it) ? '<span class="pill lock">' + openIco + 'UNLOCKED THIS SESSION</span>' : '') +
+        (it.note ? '<p class="note">' + esc(it.note) + '</p>' : '') +
+        (it.url ? '<span class="pill">OFFICIAL LINK</span>' : '') +
+        ((it.webUrl || it.webFile) ? '<span class="pill web">WEBSITE</span>' : '') +
+        (fileHtml || webHtml ? '<div class="files">' + fileHtml + webHtml + '</div>' : '') +
+        '<div class="card-actions">' +
+          (it.url ? '<a class="btn sm primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">Official link &#8599;</a>' : '') +
+          (it.webUrl ? '<a class="btn sm" href="' + esc(it.webUrl) + '" target="_blank" rel="noopener">Website &#8599;</a>' : '') +
+          (isEntryProtected(it) ? '<button class="btn sm ghost" data-lockagain="' + it.id + '" type="button">Lock now</button>' : '') +
+        '</div>';
+
+      gridEl.appendChild(card);
+    });
+  }
+
+  function tryUnlock(id, card){
+    var input = card.querySelector(".unlock-pw");
+    var errEl = card.querySelector(".lerr");
+    var it = items.filter(function(x){ return x.id === id; })[0];
+    if (!it || !input) return;
+    if (entryHash(input.value) === it.lock.hash){
+      unlockedMap[id] = 1; saveUnlocked();
+      render();
+      toast("Entry unlock ho gayi", "ok");
+    } else {
+      if (errEl) errEl.textContent = "Galat password.";
+      input.value = ""; input.focus();
+    }
+  }
+
+  gridEl.addEventListener("click", function(ev){
+    var u = ev.target.closest("button[data-unlock]");
+    if (u){ tryUnlock(u.dataset.unlock, u.closest(".card")); return; }
+    var la = ev.target.closest("button[data-lockagain]");
+    if (la){
+      delete unlockedMap[la.dataset.lockagain]; saveUnlocked();
+      render(); toast("Entry lock ho gayi", "ok");
+      return;
+    }
+    var b = ev.target.closest("button[data-edit],button[data-del]");
+    if (!b) return;
+    if (b.dataset.edit) openModal(b.dataset.edit);
+    else if (b.dataset.del) removeItem(b.dataset.del);
+  });
+
+  gridEl.addEventListener("keydown", function(ev){
+    var inp = ev.target.closest(".unlock-pw");
+    if (inp && ev.key === "Enter"){
+      ev.preventDefault();
+      var btn = inp.closest(".card").querySelector(".unlock-btn");
+      if (btn) tryUnlock(btn.dataset.unlock, inp.closest(".card"));
+    }
+  });
+
+  searchEl.addEventListener("input", function(){ query = searchEl.value.trim(); render(); });
+
+  /* ---------------- modal ---------------- */
+  var overlay = document.getElementById("overlay");
+  var form = document.getElementById("entryForm");
+  var fName = document.getElementById("fName");
+  var fUrl  = document.getElementById("fUrl");
+  var fWeb  = document.getElementById("fWeb");
+  var fNote = document.getElementById("fNote");
+  var fFiles = document.getElementById("fFiles");
+  var fWebFile = document.getElementById("fWebFile");
+  var pickedFilesEl = document.getElementById("pickedFiles");
+  var pickedWebEl = document.getElementById("pickedWeb");
+  var lockSeg = document.getElementById("lockSeg");
+  var lockFields = document.getElementById("lockFields");
+  var fLockPw = document.getElementById("fLockPw");
+  var fLockHint = document.getElementById("fLockHint");
+  var lockKeepHint = document.getElementById("lockKeepHint");
+
+  /* ---------- per-entry password ---------- */
+  var UNLOCK_KEY = "iml_entry_unlocked_v1";
+  var unlockedMap = (function(){
+    try{ return JSON.parse(sessionStorage.getItem(UNLOCK_KEY) || "{}") || {}; }catch(e){ return {}; }
+  })();
+  function saveUnlocked(){
+    try{ sessionStorage.setItem(UNLOCK_KEY, JSON.stringify(unlockedMap)); }catch(e){}
+  }
+  function entryHash(pw){ return hash("LOCK::" + pw + "::scee"); }
+  function isEntryProtected(it){ return !!(it && it.lock && it.lock.on && it.lock.hash); }
+  function isEntryOpen(it){ return !isEntryProtected(it) || !!unlockedMap[it.id]; }
+
+  function lockMode(){ return (document.querySelector('input[name="lockOn"]:checked') || {}).value === "yes"; }
+  function paintLockToggle(){
+    Array.prototype.forEach.call(lockSeg.querySelectorAll(".seg-opt"), function(el){
+      var input = el.querySelector("input");
+      el.classList.toggle("on", input.checked);
+    });
+    lockFields.hidden = !lockMode();
+  }
+  lockSeg.addEventListener("change", paintLockToggle);
+
+  function paintPicked(){
+    pickedFilesEl.innerHTML = "";
+    pendingFiles.forEach(function(f, i){
+      var row = document.createElement("div");
+      row.className = "file";
+      row.innerHTML = '<span class="ext">' + esc(ext(f.name)) + '</span>' +
+        '<span class="fname">' + esc(f.name) + '</span>' +
+        '<span class="fsize">' + fsize(f.size) + '</span>' +
+        '<button class="rm" type="button" title="Remove">&times;</button>';
+      row.querySelector(".rm").addEventListener("click", function(){
+        pendingFiles.splice(i, 1); paintPicked();
+      });
+      pickedFilesEl.appendChild(row);
+    });
+
+    pickedWebEl.innerHTML = "";
+    if (pendingWebFile){
+      var row2 = document.createElement("div");
+      row2.className = "file";
+      row2.innerHTML = '<span class="ext" style="background:#1769aa">HTML</span>' +
+        '<span class="fname">' + esc(pendingWebFile.name) + '</span>' +
+        '<span class="fsize">' + fsize(pendingWebFile.size) + '</span>' +
+        '<button class="rm" type="button" title="Remove">&times;</button>';
+      row2.querySelector(".rm").addEventListener("click", function(){
+        pendingWebFile = null; fWebFile.value = ""; paintPicked();
+      });
+      pickedWebEl.appendChild(row2);
+    }
+  }
+
+  function openModal(id){
+    editingId = id || null;
+    pendingFiles = [];
+    pendingWebFile = null;
+    fFiles.value = ""; fWebFile.value = "";
+    paintPicked();
+
+    var it = id ? items.filter(function(x){ return x.id === id; })[0] : null;
+    document.getElementById("modalTitle").textContent = it ? "Edit entry" : "Add New";
+    fName.value = it ? it.name : "";
+    fUrl.value  = it ? (it.url || "") : "";
+    fWeb.value  = it ? (it.webUrl || "") : "";
+    fNote.value = it ? (it.note || "") : "";
+    if (it && it.files) pendingFiles = it.files.slice();          /* keep existing docs */
+    if (it && it.webFile) pendingWebFile = it.webFile;             /* keep existing html */
+    paintPicked();
+
+    /* optional entry password */
+    var wasProtected = isEntryProtected(it);
+    document.querySelector('input[name="lockOn"][value="' + (wasProtected ? "yes" : "no") + '"]').checked = true;
+    fLockPw.value = "";
+    fLockHint.value = it && it.lock ? (it.lock.hint || "") : "";
+    lockKeepHint.hidden = !wasProtected;
+    fLockPw.placeholder = wasProtected ? "Naya password (blank = purana hi rahega)" : "Entry password (yaad rakhiye)";
+    paintLockToggle();
+
+    overlay.hidden = false;
+    setTimeout(function(){ fName.focus(); }, 40);
+  }
+  function closeModal(){ overlay.hidden = true; editingId = null; }
+
+  document.getElementById("btnAdd").addEventListener("click", function(){ openModal(null); });
+  document.getElementById("btnClose").addEventListener("click", closeModal);
+  document.getElementById("btnCancel").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(ev){ if (ev.target === overlay) closeModal(); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && !overlay.hidden) closeModal();
+  });
+
+  fFiles.addEventListener("change", function(){
+    Array.prototype.forEach.call(fFiles.files, function(f){
+      var dup = pendingFiles.some(function(p){
+        return p.name === f.name && p.size === f.size && (p.blob === f || p === f);
+      });
+      if (!dup) pendingFiles.push(f);
+    });
+    fFiles.value = "";
+    paintPicked();
+  });
+  fWebFile.addEventListener("change", function(){
+    if (fWebFile.files && fWebFile.files[0]) pendingWebFile = fWebFile.files[0];
+    fWebFile.value = "";
+    paintPicked();
+  });
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = fName.value.trim();
+    if (!name){ fName.focus(); toast("Name zaroori hai", "bad"); return; }
+
+    /* ---- optional password (Yes/No) ---- */
+    var oldRec = editingId ? items.filter(function(x){ return x.id === editingId; })[0] : null;
+    var wantLock = lockMode();
+    var newPw = fLockPw.value.trim();
+    var lock = null;
+    if (wantLock){
+      if (newPw){
+        if (newPw.length < 4){ toast("Password kam se kam 4 character ka rakhiye", "bad"); fLockPw.focus(); return; }
+        lock = { on: true, hash: null, pw: newPw, hint: fLockHint.value.trim() };
+      } else if (oldRec && isEntryProtected(oldRec)){
+        lock = { on: true, hash: oldRec.lock.hash, hint: fLockHint.value.trim() };
+      } else {
+        toast("Password daaliye ya 'No' chuniye", "bad"); fLockPw.focus(); return;
+      }
+    }
+
+    var item = {
+      id: editingId || uid(),
+      name: name,
+      url: normUrl(fUrl.value),
+      webUrl: normUrl(fWeb.value),
+      note: fNote.value.trim(),
+      files: pendingFiles.map(function(f){
+        return { name: f.name, size: f.size, type: f.type || "", blob: f.blob || f };
+      }),
+      webFile: pendingWebFile
+        ? { name: pendingWebFile.name, size: pendingWebFile.size, type: pendingWebFile.type || "", blob: pendingWebFile.blob || pendingWebFile }
+        : null,
+      createdAt: 0,
+      updatedAt: Date.now()
+    };
+    var old = items.filter(function(x){ return x.id === item.id; })[0];
+    item.createdAt = old ? (old.createdAt || Date.now()) : Date.now();
+
+    /* password sirf hash ke roop me store hota hai (plaintext kabhi nahi) */
+    if (lock){
+      if (lock.pw){ item.lock = { on: true, hash: entryHash(lock.pw), hint: lock.hint }; }
+      else { item.lock = { on: true, hash: lock.hash, hint: lock.hint }; }
+      unlockedMap[item.id] = 1;      /* jisne password set kiya, usi session me open rahe */
+      saveUnlocked();
+    } else if (old && old.lock){
+      delete unlockedMap[item.id]; saveUnlocked();
+      item.lock = null;
+    }
+
+    /* free cached URLs for this entry, they changed */
+    Object.keys(urlCache).forEach(function(k){
+      if (k.indexOf(item.id + ":") === 0){ URL.revokeObjectURL(urlCache[k]); delete urlCache[k]; }
+    });
+
+    dbPut(item).catch(function(){
+      memFallback.push(item);
+    }).then(function(){
+      var idx = items.findIndex(function(x){ return x.id === item.id; });
+      if (idx >= 0) items[idx] = item; else items.push(item);
+      closeModal();
+      render();
+      toast(old ? "Entry update ho gayi" : "Entry save ho gayi", "ok");
+    });
+  });
+
+  function removeItem(id){
+    var it = items.filter(function(x){ return x.id === id; })[0];
+    if (!it) return;
+    if (!confirm('"' + it.name + '" delete karni hai?')) return;
+    dbDel(id).catch(function(){}).then(function(){
+      items = items.filter(function(x){ return x.id !== id; });
+      delete unlockedMap[id]; saveUnlocked();
+      Object.keys(urlCache).forEach(function(k){
+        if (k.indexOf(id + ":") === 0){ URL.revokeObjectURL(urlCache[k]); delete urlCache[k]; }
+      });
+      render();
+      toast("Entry delete ho gayi", "ok");
+    });
+  }
+
+  /* ---------------- backup / restore ---------------- */
+  function blobToDataURL(blob){
+    return new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onload = function(){ resolve(fr.result); };
+      fr.onerror = function(){ reject(fr.error); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  document.getElementById("btnExport").addEventListener("click", function(){
+    if (!items.length){ toast("Kuch export karne ko nahi hai", "bad"); return; }
+    toast("Backup ban raha hai…");
+    Promise.all(items.map(function(it){
+      return Promise.all((it.files || []).map(function(f){
+        return blobToDataURL(f.blob).then(function(d){ return { name: f.name, size: f.size, type: f.type, data: d }; });
+      })).then(function(files){
+        var web = it.webFile
+          ? blobToDataURL(it.webFile.blob).then(function(d){
+              return { name: it.webFile.name, size: it.webFile.size, type: it.webFile.type, data: d };
+            })
+          : Promise.resolve(null);
+        return web.then(function(w){
+          return {
+            name: it.name, url: it.url, webUrl: it.webUrl, note: it.note,
+            lock: it.lock || null,
+            createdAt: it.createdAt, updatedAt: it.updatedAt,
+            files: files, webFile: w
+          };
+        });
+      });
+    })).then(function(payload){
+      var out = { app: "important-links", version: 1, exportedAt: new Date().toISOString(), entries: payload };
+      var blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "important-links-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast("Backup download ho gaya", "ok");
+    }).catch(function(){ toast("Backup fail hua", "bad"); });
+  });
+
+  var importFile = document.getElementById("importFile");
+  document.getElementById("btnImport").addEventListener("click", function(){ importFile.click(); });
+  importFile.addEventListener("change", function(){
+    var file = importFile.files && importFile.files[0];
+    importFile.value = "";
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var data;
+      try{ data = JSON.parse(fr.result); }catch(e){ toast("Galat JSON file", "bad"); return; }
+      var list = data && data.entries;
+      if (!Array.isArray(list)){ toast("Backup file samajh nahi aayi", "bad"); return; }
+      if (!confirm("Import me " + list.length + " entries mile. Ye add/merge honge. Continue?")) return;
+
+      Promise.all(list.map(function(e){
+        return Promise.all((e.files || []).map(function(f){
+          return fetch(f.data).then(function(r){ return r.blob(); }).then(function(b){
+            return { name: f.name, size: f.size || b.size, type: f.type || b.type, blob: b };
+          });
+        })).then(function(files){
+          var w = e.webFile
+            ? fetch(e.webFile.data).then(function(r){ return r.blob(); }).then(function(b){
+                return { name: e.webFile.name, size: e.webFile.size || b.size, type: e.webFile.type || b.type, blob: b };
+              })
+            : Promise.resolve(null);
+          return w.then(function(webFile){
+            /* backup me sirf password ka hash hota hai — wahi hash wapas rakha jata hai,
+               isliye same password se unlock chalta rehta hai */
+            var lk = (e.lock && e.lock.on && e.lock.hash)
+              ? { on: true, hash: e.lock.hash, hint: e.lock.hint || "" }
+              : null;
+            return {
+              id: uid(), name: e.name, url: e.url || "", webUrl: e.webUrl || "", note: e.note || "",
+              files: files, webFile: webFile, lock: lk,
+              createdAt: e.createdAt || Date.now(), updatedAt: e.updatedAt || Date.now()
+            };
+          });
+        });
+      })).then(function(fresh){
+        return fresh.reduce(function(p, item){
+          return p.then(function(){
+            return dbPut(item).catch(function(){}).then(function(){ items.push(item); });
+          });
+        }, Promise.resolve());
+      }).then(function(){
+        render();
+        toast(list.length + " entries import ho gayi", "ok");
+      }).catch(function(){ toast("Import fail hua", "bad"); });
+    };
+    fr.readAsText(file);
+  });
+
+  /* ---------------- boot ---------------- */
+  function boot(){
+    dbAll().then(function(rows){
+      items = rows || [];
+      render();
+    }).catch(function(){
+      items = memFallback.slice();
+      render();
+      toast("Is browser me storage band hai — data sirf session tak rahega", "bad");
+    });
+  }
+
+  if (isUnlocked()){ lockEl.hidden = true; appEl.hidden = false; boot(); }
+  else { setTimeout(function(){ pwInput.focus(); }, 80); }
+
+  /* keep object URLs alive while tab is open; nothing to revoke on unload (browser clears) */
+})();
+</script>
+</body>
+</html>
