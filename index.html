@@ -370,14 +370,14 @@ footer .dash{opacity:.5;margin:0 6px}
 
     <div class="empty" id="empty" hidden>
       <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1769aa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H14l6 6v7.5A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M14 4v6h6"/></svg>
-      <b>Koi entry nahi hai abhi</b>
-      Upar <b style="display:inline">Add New</b> dabaiye aur pehli entry add kijiye.
+      <b>No entries yet</b>
+      Click <b style="display:inline">Add New</b> above to create your first entry.
     </div>
   </main>
 
   <footer>
     <b>Important Links</b> — Sahil Maurya <span class="dash">|</span> Research Scholar, SCEE
-    <br>Documents open in a new tab for <b>viewing only</b>. Data is saved locally in this browser (IndexedDB) — use <b>Backup</b> for a safety copy.
+    <br>Documents open in the in-page viewer for <b>viewing only</b>. Data is saved locally in this browser (IndexedDB) — use <b>Backup</b> for a safety copy.
   </footer>
 </div>
 
@@ -387,7 +387,7 @@ footer .dash{opacity:.5;margin:0 6px}
     <div class="modal-head">
       <div>
         <h3 id="modalTitle">Add New</h3>
-        <small>NAAM · LINK · DOCUMENTS · WEBSITE</small>
+        <small>NAME · LINK · DOCUMENTS · WEBSITE</small>
       </div>
       <button class="xbtn" id="btnClose" type="button" aria-label="Close">&times;</button>
     </div>
@@ -402,22 +402,22 @@ footer .dash{opacity:.5;margin:0 6px}
       <div class="field">
         <label><span class="stepn">2</span> Official Link (any)</label>
         <input id="fUrl" type="text" placeholder="https://example.com" inputmode="url">
-        <p class="hint">Koi bhi official link — https:// khud lag jayega.</p>
+        <p class="hint">Any official link — https:// is added automatically.</p>
       </div>
 
       <!-- BOX 3 -->
       <div class="field">
         <label><span class="stepn">3</span> Documents — PDF / README / DOC / DOCX</label>
         <input id="fFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.rtf,.odt,.csv,.xls,.xlsx,.ppt,.pptx,.zip,.json,.html,.htm,application/pdf,text/*">
-        <p class="hint">Ek file upload kijiye ya ek saath 3 — sabhi save rahengi aur card par sirf <b>view</b> (open) hongi, download nahi.</p>
+        <p class="hint">Upload one file or three at once — every file is saved and can only be <b>viewed</b>, never downloaded.</p>
         <div class="picked" id="pickedFiles"></div>
       </div>
 
       <!-- BOX 4 -->
       <div class="field">
-        <label><span class="stepn">4</span> Website (link, ya index.html file)</label>
+        <label><span class="stepn">4</span> Website (link, or index.html file)</label>
         <input id="fWeb" type="text" placeholder="https://sahilmaurya.github.io/…" inputmode="url">
-        <p class="hint" style="margin-bottom:8px">Neeche se <b>index.html</b> attach karne par card ka <b>Website &#8599;</b> button wahi file kholta hai (file ka naam card par nahi dikhega).</p>
+        <p class="hint" style="margin-bottom:8px">Attach an <b>index.html</b> below and the card's <b>Website &#8599;</b> button opens that file (the file name is not shown on the card).</p>
         <input id="fWebFile" type="file" accept=".html,.htm,text/html">
         <div class="picked" id="pickedWeb"></div>
       </div>
@@ -426,25 +426,25 @@ footer .dash{opacity:.5;margin:0 6px}
       <div class="field">
         <label><span class="stepn">5</span> Password protection (optional)</label>
         <div class="seg" id="lockSeg">
-          <label class="seg-opt on"><input type="radio" name="lockOn" value="no" checked> No — sab dekh sakte hain</label>
-          <label class="seg-opt"><input type="radio" name="lockOn" value="yes"> Yes — password lagao</label>
+          <label class="seg-opt on"><input type="radio" name="lockOn" value="no" checked> No — anyone can view</label>
+          <label class="seg-opt"><input type="radio" name="lockOn" value="yes"> Yes — lock with a password</label>
         </div>
         <div class="lockfields" id="lockFields" hidden>
-          <input id="fLockPw" type="password" placeholder="Entry password (yaad rakhiye)" autocomplete="new-password">
+          <input id="fLockPw" type="password" placeholder="Entry password (remember it)" autocomplete="new-password">
           <input id="fLockHint" type="text" placeholder="Hint (optional) — e.g. 'SCEE + year'">
-          <p class="hint" style="margin:0">Ye password sirf is entry par lagega — official link, documents aur index.html website sabhi lock ho jayenge. Password sirf hash roop me save hota hai, isliye bhoolne par recover nahi hoga.</p>
+          <p class="hint" style="margin:0">This password locks this entry only — its official link, documents and index.html website. It is stored only as a hash, so it cannot be recovered if forgotten.</p>
         </div>
-        <p class="hint" id="lockKeepHint" hidden style="margin:6px 0 0">Password blank chhodne par purana password hi rahega.</p>
+        <p class="hint" id="lockKeepHint" hidden style="margin:6px 0 0">Leave blank to keep the existing password.</p>
       </div>
 
       <div class="field">
         <label><span class="stepn">+</span> Note (optional)</label>
-        <textarea id="fNote" placeholder="Chhota description…"></textarea>
+        <textarea id="fNote" placeholder="Short description…"></textarea>
       </div>
 
       <div class="warnbox">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b8791a" stroke-width="2.2" stroke-linecap="round" style="flex:0 0 auto;margin-top:1px"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
-        <span>GitHub Pages par server nahi hota, isliye ye data <b>sirf isi browser</b> me save hota hai. Doosre device par le jaane ke liye <b>Backup</b> file download karke wahan <b>Import</b> kar dijiye.</span>
+        <span>GitHub Pages has no server, so this data is saved in <b>this browser only</b>. To move it to another device, download a <b>Backup</b> file and <b>Import</b> it there.</span>
       </div>
 
       <div class="modal-foot">
@@ -490,7 +490,7 @@ footer .dash{opacity:.5;margin:0 6px}
     </div>
     <div class="viewer-body" id="viewBody"></div>
     <div class="viewer-foot">
-      <span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7d8b9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>View only — download jaan-boojh kar band hai.</span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7d8b9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>View only &#128527; &middot; Downloads disabled &mdash; nice try though!</span>
       <span id="viewType"></span>
     </div>
   </div>
@@ -525,7 +525,7 @@ footer .dash{opacity:.5;margin:0 6px}
     try{ sessionStorage.setItem(SESSION_KEY, "1"); }catch(e){}
     lockEl.hidden = true;
     appEl.hidden = false;
-    boot();          /* storage se entries load karke render karta hai */
+    boot();          /* loads entries from storage and renders them */
   }
   function lockNow(){
     try{ sessionStorage.removeItem(SESSION_KEY); }catch(e){}
@@ -545,7 +545,7 @@ footer .dash{opacity:.5;margin:0 6px}
       unlock();
     } else {
       tries++;
-      lockErr.textContent = "Galat password. Try again." + (tries >= 3 ? " (" + tries + " attempts)" : "");
+      lockErr.textContent = "Wrong password. Try again." + (tries >= 3 ? " (" + tries + " attempts)" : "");
       pwInput.value = "";
       pwInput.focus();
     }
@@ -587,9 +587,9 @@ footer .dash{opacity:.5;margin:0 6px}
   askForm.addEventListener("submit", function(ev){
     ev.preventDefault();
     var v = askInput.value;
-    if (!v){ askErr.textContent = "Password likhiye"; askInput.focus(); return; }
-    if (v.length < 4){ askErr.textContent = "Kam se kam 4 character ka password"; askInput.focus(); return; }
-    if (!askInput2.hidden && askInput2.value !== v){ askErr.textContent = "Dono password match nahi kar rahe"; askInput2.value = ""; askInput2.focus(); return; }
+    if (!v){ askErr.textContent = "Please enter a password"; askInput.focus(); return; }
+    if (v.length < 4){ askErr.textContent = "Use at least 4 characters"; askInput.focus(); return; }
+    if (!askInput2.hidden && askInput2.value !== v){ askErr.textContent = "Passwords do not match"; askInput2.value = ""; askInput2.focus(); return; }
     askDone(v);
   });
   document.getElementById("askClose").addEventListener("click", function(){ askDone(null); });
@@ -597,7 +597,7 @@ footer .dash{opacity:.5;margin:0 6px}
   askOverlay.addEventListener("click", function(ev){ if (ev.target === askOverlay) askDone(null); });
 
   /* ---------------- admin gate (Import / Backup) ---------------- */
-  var ADMIN_HASH = "88608fe6";      /* hash of the admin password (202707@) */
+  var ADMIN_HASH = "88608fe6";      /* hash of the admin password */
   var ADMIN_KEY = "iml_admin_v1";
   function adminOn(){ try{ return sessionStorage.getItem(ADMIN_KEY) === "1"; }catch(e){ return false; } }
   function paintAdmin(){
@@ -609,12 +609,12 @@ footer .dash{opacity:.5;margin:0 6px}
     b.title = on ? "Admin mode on — Import / Backup visible" : "Admin login (owner only)";
   }
   document.getElementById("btnAdmin").addEventListener("click", function(){
-    if (adminOn()){ toast("Admin mode already on", "ok"); return; }
+    if (adminOn()){ toast("Admin mode is already on", "ok"); return; }
     askPassword({
       title: "Admin access",
       sub: "OWNER ONLY · IMPORT / BACKUP",
       label: "Admin password",
-      hint: "Ye site password se alag hai. Sirf owner ke liye — Import aur Backup iske baad hi dikhte hain."
+      hint: "This is different from the site password. Owner only — Import and Backup appear after this."
     }).then(function(pw){
       if (pw === null) return;
       if (hash("SM::" + pw + "::admin") === ADMIN_HASH){
@@ -622,7 +622,7 @@ footer .dash{opacity:.5;margin:0 6px}
         paintAdmin();
         toast("Admin mode on — Import / Backup unlocked", "ok");
       } else {
-        toast("Galat admin password", "bad");
+        toast("Wrong admin password", "bad");
       }
     });
   });
@@ -821,7 +821,7 @@ footer .dash{opacity:.5;margin:0 6px}
         txt = unesc(txt).trim();
         if (txt) html += "<p>" + esc(txt) + "</p>";
       });
-      return html || "<p>Document khaali lagta hai.</p>";
+      return html || "<p>This document looks empty.</p>";
     });
   }
 
@@ -830,7 +830,7 @@ footer .dash{opacity:.5;margin:0 6px}
     wrap.className = "mdbody";
     var note = document.createElement("div");
     note.className = "pdfnote";
-    note.textContent = "Word document load ho raha hai…";
+    note.textContent = "Loading Word document…";
     wrap.appendChild(note);
     out(wrap);
 
@@ -842,14 +842,14 @@ footer .dash{opacity:.5;margin:0 6px}
         })
         .then(function(res){
           note.remove();
-          wrap.innerHTML = res.value || "<p>Document khaali lagta hai.</p>";
+          wrap.innerHTML = res.value || "<p>This document looks empty.</p>";
         });
     }).catch(function(){
       return docxToHtmlFallback(f.blob).then(function(html){
         note.remove();
-        wrap.innerHTML = '<div class="pdfnote" style="margin-bottom:14px">Offline preview — formatting simple text me dikh raha hai.</div>' + html;
+        wrap.innerHTML = '<div class="pdfnote" style="margin-bottom:14px">Offline preview — showing plain text instead of full formatting.</div>' + html;
       }).catch(function(){
-        note.textContent = "Is .docx ko preview nahi kar paye. Kripya PDF me convert karke upload kijiye.";
+        note.textContent = "This .docx could not be previewed. Please upload it as a PDF instead.";
       });
     });
   }
@@ -875,7 +875,7 @@ footer .dash{opacity:.5;margin:0 6px}
   }
   function csvToHtml(text){
     var rows = parseCsv(text);
-    if (!rows.length) return "<p>File khaali hai.</p>";
+    if (!rows.length) return "<p>This file is empty.</p>";
     var html = '<div class="tablewrap"><table><thead><tr>';
     rows[0].forEach(function(c){ html += "<th>" + esc(c) + "</th>"; });
     html += "</tr></thead><tbody>";
@@ -894,7 +894,7 @@ footer .dash{opacity:.5;margin:0 6px}
     wrap.className = "sheetwrap";
     var note = document.createElement("div");
     note.className = "pdfnote";
-    note.textContent = "Spreadsheet load ho raha hai…";
+    note.textContent = "Loading spreadsheet…";
     wrap.appendChild(note);
     out(wrap);
 
@@ -909,10 +909,10 @@ footer .dash{opacity:.5;margin:0 6px}
             html += "<h4>" + esc(name) + "</h4>" + XLSX.utils.sheet_to_html(ws, { header: "", footer: "" });
           });
           note.remove();
-          wrap.innerHTML = html || "<p>Sheet khaali hai.</p>";
+          wrap.innerHTML = html || "<p>This sheet is empty.</p>";
         });
     }).catch(function(){
-      note.textContent = "Is spreadsheet ko preview nahi kar paye. PDF me convert karke upload kijiye.";
+      note.textContent = "This spreadsheet could not be previewed. Please upload it as a PDF instead.";
     });
   }
 
@@ -945,8 +945,8 @@ footer .dash{opacity:.5;margin:0 6px}
       viewBody.appendChild(pre);
       if (f.blob.text){
         f.blob.text().then(function(txt){ pre.textContent = txt; })
-          .catch(function(){ pre.textContent = "Preview load nahi hua."; });
-      } else { pre.textContent = "Preview load nahi hua."; }
+          .catch(function(){ pre.textContent = "Preview could not be loaded."; });
+      } else { pre.textContent = "Preview could not be loaded."; }
     }
     function showMessage(msg){
       var d = document.createElement("div");
@@ -966,7 +966,7 @@ footer .dash{opacity:.5;margin:0 6px}
       viewBody.appendChild(wrap);
       var note = document.createElement("div");
       note.className = "pdfnote";
-      note.textContent = "Document load ho raha hai…";
+      note.textContent = "Loading document…";
       wrap.appendChild(note);
 
       loadPdfJs().then(function(lib){
@@ -1002,19 +1002,19 @@ footer .dash{opacity:.5;margin:0 6px}
       mdw.className = "mdbody";
       viewBody.appendChild(mdw);
       f.blob.text().then(function(txt){ mdw.innerHTML = renderMarkdown(txt); })
-        .catch(function(){ mdw.textContent = "Preview load nahi hua."; });
+        .catch(function(){ mdw.textContent = "Preview could not be loaded."; });
       return;
     }
     /* word documents */
     if (e === "docx" || e === "docm" || e === "odt"){ showDocx(f, function(node){ viewBody.appendChild(node); }); return; }
     if (e === "doc"){
-      /* purane .doc kabhi kabhi asli me docx/rtf/pdf hote hain — sniff karke try karte hain */
+      /* legacy .doc files are sometimes really docx/pdf — sniff and try */
       f.blob.arrayBuffer().then(function(ab){
         var sig = new Uint8Array(ab.slice(0, 4));
         if (sig[0] === 0x50 && sig[1] === 0x4B){ showDocx(f, function(n){ viewBody.appendChild(n); }); }
         else if (sig[0] === 0x25 && sig[1] === 0x50){ showPdf(); }
         else {
-          showMessage("<b>Purana .doc format browser me preview nahi hota.</b><br><br>Use <b>.docx</b> ya <b>PDF</b> me save karke upload kijiye — phir yahan khul jayega.");
+          showMessage("<b>Legacy .doc files cannot be previewed in a browser.</b><br><br>Save it as <b>.docx</b> or <b>PDF</b>, upload again — it will open right here.");
         }
       });
       return;
@@ -1025,7 +1025,7 @@ footer .dash{opacity:.5;margin:0 6px}
       cw.className = "mdbody";
       viewBody.appendChild(cw);
       f.blob.text().then(function(txt){ cw.innerHTML = csvToHtml(txt); })
-        .catch(function(){ cw.textContent = "Preview load nahi hua."; });
+        .catch(function(){ cw.textContent = "Preview could not be loaded."; });
       return;
     }
     if (/^(xlsx|xlsm|xls|ods)$/.test(e)){ showSheet(f, function(node){ viewBody.appendChild(node); }); return; }
@@ -1033,16 +1033,16 @@ footer .dash{opacity:.5;margin:0 6px}
     /* text-ish */
     if (/^(txt|json|xml|ya?ml|log|ini|cfg|js|css|py|c|cpp|h|java|tex|bib|sh|rtf)$/.test(e)){ showText(); return; }
 
-    /* fallback: content sniffing (docx me chhupa PDF ho sakta hai) */
+    /* fallback: content sniffing (a .docx may hide a real PDF) */
     blobHeadText(f.blob).then(function(head){
       if (head.indexOf("%PDF") === 0){ showPdf(); return; }
       var printable = head.replace(/[\x09\x0A\x0D\x20-\x7E]/g, "");
       if (printable.length <= 4 && head.length){ showText(); return; }
       showMessage(
-        "<b>Ye format browser me preview nahi hota.</b><br><br>" +
-        "<code>" + esc(extOf(f.name) || "file") + "</code> — abhi ye formats support hain:<br>" +
+        "<b>This format cannot be previewed in a browser.</b><br><br>" +
+        "<code>" + esc(extOf(f.name) || "file") + "</code> — supported formats:<br>" +
         "<b>PDF · DOCX · MD · TXT · CSV · XLSX · HTML · images</b><br><br>" +
-        "File ko in formats me save karke upload kijiye. (Download jaan-boojh kar band hai.)"
+        "Please save the file in one of these formats and upload again. (Downloads are disabled on purpose.)"
       );
     });
   }
@@ -1216,7 +1216,7 @@ footer .dash{opacity:.5;margin:0 6px}
           '<span class="pill lock">' + lockIco + 'PASSWORD PROTECTED</span>' +
           '<div class="lockmsg">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8791a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/></svg>' +
-            '<span>Ye entry password-protected hai. Link, documents aur website dekhne ke liye password daaliye.</span>' +
+            '<span>This entry is password protected. Enter the password to see its link, documents and website.</span>' +
           '</div>' +
           (it.lock && it.lock.hint ? '<p class="note">Hint: ' + esc(it.lock.hint) + '</p>' : '') +
           '<div class="lockrow">' +
@@ -1239,7 +1239,7 @@ footer .dash{opacity:.5;margin:0 6px}
           '</button>';
       });
 
-      /* website: agar index.html attach hai to wahi khulega, naam chip nahi dikhega */
+      /* website: if an index.html is attached, it opens via the Website button (no file chip) */
       var webBtn = "";
       if (it.webFile && it.webFile.blob){
         webBtn = '<a class="btn sm primary" href="' + blobUrl(it.id + ":w", it.webFile.blob) + '" target="_blank" rel="noopener">Website &#8599;</a>';
@@ -1279,9 +1279,9 @@ footer .dash{opacity:.5;margin:0 6px}
     if (entryHash(input.value) === it.lock.hash){
       unlockedMap[id] = 1; saveUnlocked();
       render();
-      toast("Entry unlock ho gayi", "ok");
+      toast("Entry unlocked", "ok");
     } else {
-      if (errEl) errEl.textContent = "Galat password.";
+      if (errEl) errEl.textContent = "Wrong password.";
       input.value = ""; input.focus();
     }
   }
@@ -1294,7 +1294,7 @@ footer .dash{opacity:.5;margin:0 6px}
     var la = ev.target.closest("button[data-lockagain]");
     if (la){
       delete unlockedMap[la.dataset.lockagain]; saveUnlocked();
-      render(); toast("Entry lock ho gayi", "ok");
+      render(); toast("Entry locked", "ok");
       return;
     }
     var b = ev.target.closest("button[data-edit],button[data-del]");
@@ -1303,9 +1303,9 @@ footer .dash{opacity:.5;margin:0 6px}
     else if (b.dataset.del) removeItem(b.dataset.del);
   });
 
-  /* documents ko right-click / drag se bachao (view-only feel) */
+  /* keep documents safe from right-click / drag (view-only feel) */
   gridEl.addEventListener("contextmenu", function(ev){
-    if (ev.target.closest(".file")){ ev.preventDefault(); toast("Documents view-only hain — sirf khul kar padhein", "bad"); }
+    if (ev.target.closest(".file")){ ev.preventDefault(); toast("Documents are view-only — open them to read", "bad"); }
   });
   gridEl.addEventListener("dragstart", function(ev){
     if (ev.target.closest(".file")) ev.preventDefault();
@@ -1414,7 +1414,7 @@ footer .dash{opacity:.5;margin:0 6px}
     fLockPw.value = "";
     fLockHint.value = it && it.lock ? (it.lock.hint || "") : "";
     lockKeepHint.hidden = !wasProtected;
-    fLockPw.placeholder = wasProtected ? "Naya password (blank = purana hi rahega)" : "Entry password (yaad rakhiye)";
+    fLockPw.placeholder = wasProtected ? "New password (blank = keep existing)" : "Entry password (remember it)";
     paintLockToggle();
 
     overlay.hidden = false;
@@ -1452,7 +1452,7 @@ footer .dash{opacity:.5;margin:0 6px}
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var name = fName.value.trim();
-    if (!name){ fName.focus(); toast("Name zaroori hai", "bad"); return; }
+    if (!name){ fName.focus(); toast("Name is required", "bad"); return; }
 
     /* ---- optional password (Yes/No) ---- */
     var oldRec = editingId ? items.filter(function(x){ return x.id === editingId; })[0] : null;
@@ -1461,12 +1461,12 @@ footer .dash{opacity:.5;margin:0 6px}
     var lock = null;
     if (wantLock){
       if (newPw){
-        if (newPw.length < 4){ toast("Password kam se kam 4 character ka rakhiye", "bad"); fLockPw.focus(); return; }
+        if (newPw.length < 4){ toast("Password must be at least 4 characters", "bad"); fLockPw.focus(); return; }
         lock = { on: true, hash: null, pw: newPw, hint: fLockHint.value.trim() };
       } else if (oldRec && isEntryProtected(oldRec)){
         lock = { on: true, hash: oldRec.lock.hash, hint: fLockHint.value.trim() };
       } else {
-        toast("Password daaliye ya 'No' chuniye", "bad"); fLockPw.focus(); return;
+        toast("Enter a password or choose No", "bad"); fLockPw.focus(); return;
       }
     }
 
@@ -1488,11 +1488,11 @@ footer .dash{opacity:.5;margin:0 6px}
     var old = items.filter(function(x){ return x.id === item.id; })[0];
     item.createdAt = old ? (old.createdAt || Date.now()) : Date.now();
 
-    /* password sirf hash ke roop me store hota hai (plaintext kabhi nahi) */
+    /* the password is stored only as a hash (never as plaintext) */
     if (lock){
       if (lock.pw){ item.lock = { on: true, hash: entryHash(lock.pw), hint: lock.hint }; }
       else { item.lock = { on: true, hash: lock.hash, hint: lock.hint }; }
-      unlockedMap[item.id] = 1;      /* jisne password set kiya, usi session me open rahe */
+      unlockedMap[item.id] = 1;      /* whoever set the password keeps it open this session */
       saveUnlocked();
     } else if (old && old.lock){
       delete unlockedMap[item.id]; saveUnlocked();
@@ -1511,14 +1511,14 @@ footer .dash{opacity:.5;margin:0 6px}
       if (idx >= 0) items[idx] = item; else items.push(item);
       closeModal();
       render();
-      toast(old ? "Entry update ho gayi" : "Entry save ho gayi", "ok");
+      toast(old ? "Entry updated" : "Entry saved", "ok");
     });
   });
 
   function removeItem(id){
     var it = items.filter(function(x){ return x.id === id; })[0];
     if (!it) return;
-    if (!confirm('"' + it.name + '" delete karni hai?')) return;
+    if (!confirm('Delete "' + it.name + '"? This cannot be undone.')) return;
     dbDel(id).catch(function(){}).then(function(){
       items = items.filter(function(x){ return x.id !== id; });
       delete unlockedMap[id]; saveUnlocked();
@@ -1526,7 +1526,7 @@ footer .dash{opacity:.5;margin:0 6px}
         if (k.indexOf(id + ":") === 0){ URL.revokeObjectURL(urlCache[k]); delete urlCache[k]; }
       });
       render();
-      toast("Entry delete ho gayi", "ok");
+      toast("Entry deleted", "ok");
     });
   }
 
@@ -1624,36 +1624,36 @@ footer .dash{opacity:.5;margin:0 6px}
   }
 
   document.getElementById("btnExport").addEventListener("click", function(){
-    if (!adminOn()){ toast("Pehle Admin login kariye", "bad"); return; }
-    if (!items.length){ toast("Kuch export karne ko nahi hai", "bad"); return; }
+    if (!adminOn()){ toast("Please log in as Admin first", "bad"); return; }
+    if (!items.length){ toast("Nothing to export yet", "bad"); return; }
 
     askPassword({
       title: "Backup password",
       sub: "ENCRYPTED DOWNLOAD",
       label: "Backup file ka password",
-      hint: "Ye site/admin password se ALAG rakhiye. Backup file isi password se encrypt hoti hai — import ke waqt yahi password maangega. Bhool gaye to backup restore nahi hoga.",
+      hint: "Keep this DIFFERENT from the site and admin passwords. The backup file is encrypted with it, and Import will ask for the same one. If you forget it, that backup cannot be restored.",
       confirm: true
     }).then(function(pw){
       if (pw === null) return;
-      toast("Backup ban raha hai…");
+      toast("Creating backup…");
       buildExportEntries().then(function(entries){
         return encryptBackup({ app: "important-links", version: 1, exportedAt: new Date().toISOString(), entries: entries }, pw);
       }).then(function(out){
         var blob = new Blob([JSON.stringify(out)], { type: "application/json" });
         downloadBlob(blob, "researchworkbook-backup-" + new Date().toISOString().slice(0, 10) + ".enc.json");
-        toast("Encrypted backup download ho gaya", "ok");
-      }).catch(function(){ toast("Backup fail hua", "bad"); });
+        toast("Encrypted backup downloaded", "ok");
+      }).catch(function(){ toast("Backup failed", "bad"); });
     });
   });
 
   var importFile = document.getElementById("importFile");
   document.getElementById("btnImport").addEventListener("click", function(){
-    if (!adminOn()){ toast("Pehle Admin login kariye", "bad"); return; }
+    if (!adminOn()){ toast("Please log in as Admin first", "bad"); return; }
     importFile.click();
   });
 
   function restoreEntries(list){
-    if (!confirm("Import me " + list.length + " entries mile. Ye add/merge honge. Continue?")) return;
+    if (!confirm("Found " + list.length + " entries in this backup. They will be added (merged). Continue?")) return;
     Promise.all(list.map(function(e){
       return Promise.all((e.files || []).map(function(f){
         return fetch(f.data).then(function(r){ return r.blob(); }).then(function(b){
@@ -1684,8 +1684,8 @@ footer .dash{opacity:.5;margin:0 6px}
       }, Promise.resolve());
     }).then(function(){
       render();
-      toast(list.length + " entries import ho gayi", "ok");
-    }).catch(function(){ toast("Import fail hua", "bad"); });
+      toast(list.length + " entries imported", "ok");
+    }).catch(function(){ toast("Import failed", "bad"); });
   }
 
   importFile.addEventListener("change", function(){
@@ -1695,7 +1695,7 @@ footer .dash{opacity:.5;margin:0 6px}
     var fr = new FileReader();
     fr.onload = function(){
       var data;
-      try{ data = JSON.parse(fr.result); }catch(e){ toast("Galat backup file", "bad"); return; }
+      try{ data = JSON.parse(fr.result); }catch(e){ toast("Invalid backup file", "bad"); return; }
 
       /* plain (old / no-crypto) backup */
       if (data && Array.isArray(data.entries) && !data.enc){
@@ -1703,23 +1703,23 @@ footer .dash{opacity:.5;margin:0 6px}
         return;
       }
       if (!data || !data.enc || !data.data){
-        toast("Backup file samajh nahi aayi", "bad");
+        toast("This backup file is not recognised", "bad");
         return;
       }
-      if (!cryptoOK()){ toast("Is browser me decryption support nahi hai", "bad"); return; }
+      if (!cryptoOK()){ toast("This browser does not support decryption", "bad"); return; }
 
       askPassword({
         title: "Backup password",
         sub: "DECRYPT BACKUP FILE",
         label: "Backup file ka password",
-        hint: "Wahi password daaliye jo backup banate waqt set kiya tha."
+        hint: "Enter the same password you set while creating the backup."
       }).then(function(pw){
         if (pw === null) return;
         decryptBackup(data, pw).then(function(payload){
           var list = payload && payload.entries;
-          if (!Array.isArray(list)){ toast("Backup khaali ya kharab hai", "bad"); return; }
+          if (!Array.isArray(list)){ toast("Backup is empty or corrupted", "bad"); return; }
           restoreEntries(list);
-        }).catch(function(){ toast("Galat password — backup khula nahi", "bad"); });
+        }).catch(function(){ toast("Wrong password — backup could not be opened", "bad"); });
       });
     };
     fr.readAsText(file);
@@ -1754,7 +1754,7 @@ footer .dash{opacity:.5;margin:0 6px}
           try{ sessionStorage.setItem("iml_visit_counted", "1"); }catch(e){}
         }
       })
-      .catch(function(){ /* offline / blocked: local count hi dikhega */ });
+      .catch(function(){ /* offline / blocked: the local count stays visible */ });
   }
 
   /* ---------------- boot ---------------- */
@@ -1768,7 +1768,7 @@ footer .dash{opacity:.5;margin:0 6px}
     }).catch(function(){
       items = memFallback.slice();
       render();
-      toast("Is browser me storage band hai — data sirf session tak rahega", "bad");
+      toast("Storage is blocked in this browser — data will last only for this session", "bad");
     });
   }
 
