@@ -135,6 +135,18 @@ a:hover{text-decoration:underline}
 }
 .file:hover{background:#eff6fb}
 .file{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button.file{width:100%;font:inherit;font-size:12.5px;color:inherit;text-align:left;cursor:pointer}
+.viewer{max-width:1040px}
+.viewer-body{height:min(74vh,720px);background:#eef3f8;display:flex;align-items:stretch;overflow:hidden}
+.viewer-body iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.viewer-body img{max-width:100%;max-height:100%;margin:auto;display:block}
+.viewer-body pre{margin:0;padding:18px 20px;overflow:auto;width:100%;height:100%;background:#fff;font:13px/1.7 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word;color:#22303f}
+.pdfwrap{overflow:auto;width:100%;height:100%;background:#e8eef5;padding:14px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.pdfwrap canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 8px 22px rgba(16,36,58,.18);border-radius:2px}
+.pdfnote{font-size:12px;color:#5d6c7c;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.viewer-msg{margin:auto;text-align:center;color:#617184;font-size:13.5px;padding:24px;max-width:460px;line-height:1.65}
+.viewer-foot{padding:10px 18px;font-size:11.5px;color:#7d8b9a;border-top:1px solid var(--line);background:#fbfdff;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn.on{background:#e8f6ef;border-color:#bfe3d2;color:#126b49}
 .file .ext{
   flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#fff;
   background:var(--cyan);border-radius:5px;padding:3px 5px;
@@ -291,8 +303,9 @@ footer .dash{opacity:.5;margin:0 6px}
     <nav class="nav">
       <div class="brand">IMPORTANT LINKS <small>SAHIL MAURYA · RESEARCH SCHOLAR · SCEE</small></div>
       <div class="nav-right">
-        <button class="btn sm" id="btnImport" type="button">Import</button>
-        <button class="btn sm" id="btnExport" type="button">Backup</button>
+        <button class="btn sm" id="btnAdmin" type="button">Admin</button>
+        <button class="btn sm" id="btnImport" type="button" hidden>Import</button>
+        <button class="btn sm" id="btnExport" type="button" hidden>Backup</button>
         <button class="btn sm" id="btnLock" type="button">Lock</button>
       </div>
     </nav>
@@ -422,6 +435,47 @@ footer .dash{opacity:.5;margin:0 6px}
   </div>
 </div>
 
+<!-- password prompt (admin / backup encryption) -->
+<div class="overlay" id="askOverlay" hidden>
+  <div class="modal" style="max-width:440px" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><h3 id="askTitle">Password</h3><small id="askSub">PASSWORD REQUIRED</small></div>
+      <button class="xbtn" id="askClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <form id="askForm" autocomplete="off">
+      <div class="field">
+        <label><span class="stepn"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/></svg></span><span id="askLabel">Password</span></label>
+        <input id="askInput" type="password" placeholder="Password" autocomplete="new-password">
+        <input id="askInput2" type="password" placeholder="Confirm password" autocomplete="new-password" hidden>
+        <p class="hint" id="askHint" hidden></p>
+      </div>
+      <div class="err" id="askErr" style="margin:0"></div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="askCancel" type="button">Cancel</button>
+        <button class="btn primary" type="submit">Confirm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- document viewer (view only) -->
+<div class="overlay" id="viewOverlay" hidden>
+  <div class="modal viewer" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <div class="modal-head">
+      <div style="min-width:0">
+        <h3 id="viewTitle" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Document</h3>
+        <small id="viewSub">VIEW ONLY</small>
+      </div>
+      <button class="xbtn" id="viewClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="viewer-body" id="viewBody"></div>
+    <div class="viewer-foot">
+      <span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7d8b9a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>View only — download jaan-boojh kar band hai.</span>
+      <span id="viewType"></span>
+    </div>
+  </div>
+</div>
+
 <input id="importFile" type="file" accept=".json,application/json" hidden>
 <div id="toast"></div>
 
@@ -477,6 +531,212 @@ footer .dash{opacity:.5;margin:0 6px}
     }
   });
   document.getElementById("btnLock").addEventListener("click", lockNow);
+
+  /* ---------------- password prompt (reusable) ---------------- */
+  var askOverlay = document.getElementById("askOverlay");
+  var askForm = document.getElementById("askForm");
+  var askInput = document.getElementById("askInput");
+  var askInput2 = document.getElementById("askInput2");
+  var askErr = document.getElementById("askErr");
+  var askTitle = document.getElementById("askTitle");
+  var askSub = document.getElementById("askSub");
+  var askLabel = document.getElementById("askLabel");
+  var askHint = document.getElementById("askHint");
+  var askResolve = null;
+
+  function askPassword(opts){
+    opts = opts || {};
+    return new Promise(function(resolve){
+      askResolve = resolve;
+      askTitle.textContent = opts.title || "Password chahiye";
+      askSub.textContent = opts.sub || "PASSWORD REQUIRED";
+      askLabel.textContent = opts.label || "Password";
+      askHint.textContent = opts.hint || "";
+      askHint.hidden = !opts.hint;
+      askInput.value = ""; askInput2.value = "";
+      askInput2.hidden = !opts.confirm;
+      askErr.textContent = "";
+      askOverlay.hidden = false;
+      setTimeout(function(){ askInput.focus(); }, 50);
+    });
+  }
+  function askDone(val){
+    askOverlay.hidden = true;
+    if (askResolve){ var r = askResolve; askResolve = null; r(val); }
+  }
+  askForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = askInput.value;
+    if (!v){ askErr.textContent = "Password likhiye"; askInput.focus(); return; }
+    if (v.length < 4){ askErr.textContent = "Kam se kam 4 character ka password"; askInput.focus(); return; }
+    if (!askInput2.hidden && askInput2.value !== v){ askErr.textContent = "Dono password match nahi kar rahe"; askInput2.value = ""; askInput2.focus(); return; }
+    askDone(v);
+  });
+  document.getElementById("askClose").addEventListener("click", function(){ askDone(null); });
+  document.getElementById("askCancel").addEventListener("click", function(){ askDone(null); });
+  askOverlay.addEventListener("click", function(ev){ if (ev.target === askOverlay) askDone(null); });
+
+  /* ---------------- admin gate (Import / Backup) ---------------- */
+  var ADMIN_HASH = "88608fe6";      /* hash of the admin password (202707@) */
+  var ADMIN_KEY = "iml_admin_v1";
+  function adminOn(){ try{ return sessionStorage.getItem(ADMIN_KEY) === "1"; }catch(e){ return false; } }
+  function paintAdmin(){
+    var on = adminOn();
+    document.getElementById("btnImport").hidden = !on;
+    document.getElementById("btnExport").hidden = !on;
+    var b = document.getElementById("btnAdmin");
+    b.classList.toggle("on", on);
+    b.title = on ? "Admin mode on — Import / Backup visible" : "Admin login (owner only)";
+  }
+  document.getElementById("btnAdmin").addEventListener("click", function(){
+    if (adminOn()){ toast("Admin mode already on", "ok"); return; }
+    askPassword({
+      title: "Admin access",
+      sub: "OWNER ONLY · IMPORT / BACKUP",
+      label: "Admin password",
+      hint: "Ye site password se alag hai. Sirf owner ke liye — Import aur Backup iske baad hi dikhte hain."
+    }).then(function(pw){
+      if (pw === null) return;
+      if (hash("SM::" + pw + "::admin") === ADMIN_HASH){
+        try{ sessionStorage.setItem(ADMIN_KEY, "1"); }catch(e){}
+        paintAdmin();
+        toast("Admin mode on — Import / Backup unlocked", "ok");
+      } else {
+        toast("Galat admin password", "bad");
+      }
+    });
+  });
+
+  /* ---------------- document viewer (view only) ---------------- */
+  var viewOverlay = document.getElementById("viewOverlay");
+  var viewBody = document.getElementById("viewBody");
+  var viewTitle = document.getElementById("viewTitle");
+  var viewSub = document.getElementById("viewSub");
+  var viewType = document.getElementById("viewType");
+
+  function closeViewer(){ viewOverlay.hidden = true; viewBody.innerHTML = ""; }
+  document.getElementById("viewClose").addEventListener("click", closeViewer);
+  viewOverlay.addEventListener("click", function(ev){ if (ev.target === viewOverlay) closeViewer(); });
+
+  function extOf(n){ var m = /\.([a-z0-9]+)$/i.exec(n || ""); return m ? m[1].toLowerCase() : ""; }
+
+  function blobHeadText(blob){
+    return blob.slice(0, 512).text().catch(function(){ return ""; });
+  }
+
+  var PDFJS_BASE = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  function loadPdfJs(){
+    return new Promise(function(resolve, reject){
+      if (window.pdfjsLib) return resolve(window.pdfjsLib);
+      if (window.__pdfjsFailed) return reject(new Error("cdn"));
+      var sc = document.createElement("script");
+      sc.src = PDFJS_BASE + "pdf.min.js";
+      sc.onload = function(){
+        try{ if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.js"; }catch(e){}
+        resolve(window.pdfjsLib);
+      };
+      sc.onerror = function(){ window.__pdfjsFailed = true; reject(new Error("cdn")); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function openViewer(id, idx){
+    var it = items.filter(function(x){ return x.id === id; })[0];
+    if (!it || !it.files || !it.files[idx]) return;
+    var f = it.files[idx];
+    var e = extOf(f.name);
+    var url = blobUrl(id + ":f" + idx, f.blob);
+
+    viewTitle.textContent = f.name;
+    viewSub.textContent = "VIEW ONLY · " + fsize(f.size);
+    viewType.textContent = (e || "file").toUpperCase();
+    viewBody.innerHTML = "";
+    viewOverlay.hidden = false;
+
+    function showImage(){
+      var img = document.createElement("img");
+      img.src = url; img.alt = f.name;
+      viewBody.appendChild(img);
+    }
+    function showIframe(src, sandbox){
+      var fr = document.createElement("iframe");
+      if (sandbox) fr.setAttribute("sandbox", sandbox);
+      fr.src = src;
+      viewBody.appendChild(fr);
+    }
+    function showText(){
+      var pre = document.createElement("pre");
+      viewBody.appendChild(pre);
+      if (f.blob.text){
+        f.blob.text().then(function(txt){ pre.textContent = txt; })
+          .catch(function(){ pre.textContent = "Preview load nahi hua."; });
+      } else { pre.textContent = "Preview load nahi hua."; }
+    }
+    function showMessage(msg){
+      var d = document.createElement("div");
+      d.className = "viewer-msg";
+      d.innerHTML = msg;
+      viewBody.appendChild(d);
+    }
+
+    /* images */
+    if (/^(png|jpe?g|gif|webp|bmp|svg|avif)$/.test(e)){ showImage(); return; }
+    /* html page */
+    if (/^(html?|htm)$/.test(e)){ showIframe(url, "allow-scripts allow-popups"); return; }
+    /* pdf -> pdf.js canvas stack (no download UI at all), fallback to iframe */
+    function showPdf(){
+      var wrap = document.createElement("div");
+      wrap.className = "pdfwrap";
+      viewBody.appendChild(wrap);
+      var note = document.createElement("div");
+      note.className = "pdfnote";
+      note.textContent = "Document load ho raha hai…";
+      wrap.appendChild(note);
+
+      loadPdfJs().then(function(lib){
+        return lib.getDocument({ url: url, isEvalSupported: false }).promise;
+      }).then(function(pdf){
+        note.remove();
+        var total = pdf.numPages;
+        var chain = Promise.resolve();
+        for (var n = 1; n <= total; n++){
+          (function(n){
+            chain = chain.then(function(){
+              return pdf.getPage(n).then(function(page){
+                var vp = page.getViewport({ scale: 1.45 });
+                var cv = document.createElement("canvas");
+                cv.width = Math.floor(vp.width);
+                cv.height = Math.floor(vp.height);
+                wrap.appendChild(cv);
+                return page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+              });
+            }).catch(function(){});
+          })(n);
+        }
+        return chain;
+      }).catch(function(){
+        wrap.remove();
+        showIframe(url + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH");
+      });
+    }
+    if (e === "pdf"){ showPdf(); return; }
+    /* text-ish */
+    if (/^(txt|md|markdown|csv|tsv|json|xml|ya?ml|log|ini|cfg|js|css|py|c|cpp|h|java|tex|bib|sh)$/.test(e)){ showText(); return; }
+
+    /* fallback: content sniffing (docx me chhupa PDF ho sakta hai) */
+    blobHeadText(f.blob).then(function(head){
+      if (head.indexOf("%PDF") === 0){ showPdf(); return; }
+      var printable = head.replace(/[\x09\x0A\x0D\x20-\x7E]/g, "");
+      if (printable.length <= 4 && head.length){ showText(); return; }
+      showMessage(
+        "<b>Is file ka preview browser me possible nahi hai.</b><br><br>" +
+        "<code>" + esc(extOf(f.name) || "file") + "</code> format ko browser render nahi kar sakta " +
+        "(jaise .doc, .docx, .xls, .zip).<br><br>" +
+        "Is file ko <b>PDF</b> me convert karke upload kijiye — phir yahan seedha khul jayegi. " +
+        "Download jaan-boojh kar band rakha gaya hai."
+      );
+    });
+  }
 
   /* ---------------- toast ---------------- */
   var toastEl = document.getElementById("toast"), toastT;
@@ -659,17 +919,15 @@ footer .dash{opacity:.5;margin:0 6px}
         return;
       }
 
-      /* documents = VIEW ONLY (new tab, no download attribute) */
+      /* documents = VIEW ONLY (in-page viewer, no download) */
       var fileHtml = "";
       (it.files || []).forEach(function(f, fi){
-        var isPdf = /\.pdf$/i.test(f.name || "");
-        var url = blobUrl(it.id + ":f" + fi, f.blob) + (isPdf ? "#toolbar=0&navpanes=0" : "");
-        fileHtml += '<a class="file" href="' + url + '" target="_blank" rel="noopener" title="View ' + esc(f.name) + '">' +
+        fileHtml += '<button type="button" class="file" data-view-id="' + it.id + '" data-view-idx="' + fi + '" title="View ' + esc(f.name) + '">' +
             '<span class="ext">' + esc(ext(f.name)) + '</span>' +
             '<span class="fname">' + esc(f.name) + '</span>' +
             '<span class="fsize">' + fsize(f.size) + '</span>' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1769aa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>' +
-          '</a>';
+          '</button>';
       });
 
       /* website: agar index.html attach hai to wahi khulega, naam chip nahi dikhega */
@@ -720,6 +978,8 @@ footer .dash{opacity:.5;margin:0 6px}
   }
 
   gridEl.addEventListener("click", function(ev){
+    var fv = ev.target.closest("[data-view-id]");
+    if (fv){ ev.preventDefault(); openViewer(fv.getAttribute("data-view-id"), parseInt(fv.getAttribute("data-view-idx"), 10)); return; }
     var u = ev.target.closest("button[data-unlock]");
     if (u){ tryUnlock(u.dataset.unlock, u.closest(".card")); return; }
     var la = ev.target.closest("button[data-lockagain]");
@@ -858,7 +1118,10 @@ footer .dash{opacity:.5;margin:0 6px}
   document.getElementById("btnCancel").addEventListener("click", closeModal);
   overlay.addEventListener("click", function(ev){ if (ev.target === overlay) closeModal(); });
   document.addEventListener("keydown", function(ev){
-    if (ev.key === "Escape" && !overlay.hidden) closeModal();
+    if (ev.key !== "Escape") return;
+    if (!overlay.hidden) closeModal();
+    if (!viewOverlay.hidden) closeViewer();
+    if (!askOverlay.hidden) askDone(null);
   });
 
   fFiles.addEventListener("change", function(){
@@ -958,7 +1221,7 @@ footer .dash{opacity:.5;margin:0 6px}
     });
   }
 
-  /* ---------------- backup / restore ---------------- */
+  /* ---------------- encrypted backup / restore (admin only) ---------------- */
   function blobToDataURL(blob){
     return new Promise(function(resolve, reject){
       var fr = new FileReader();
@@ -968,10 +1231,61 @@ footer .dash{opacity:.5;margin:0 6px}
     });
   }
 
-  document.getElementById("btnExport").addEventListener("click", function(){
-    if (!items.length){ toast("Kuch export karne ko nahi hai", "bad"); return; }
-    toast("Backup ban raha hai…");
-    Promise.all(items.map(function(it){
+  function b64enc(buf){
+    var a = new Uint8Array(buf), out = "", chunk = 0x8000;
+    for (var i = 0; i < a.length; i += chunk){
+      out += String.fromCharCode.apply(null, a.subarray(i, i + chunk));
+    }
+    return btoa(out);
+  }
+  function b64dec(str){
+    var bin = atob(str), a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return a;
+  }
+
+  function cryptoOK(){
+    return !!(window.crypto && window.crypto.subtle && window.TextEncoder);
+  }
+  function deriveKey(pw, salt){
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"])
+      .then(function(base){
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: salt, iterations: 150000, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]
+        );
+      });
+  }
+  function encryptBackup(payload, pw){
+    /* payload = { app, version, exportedAt, entries } */
+    if (!cryptoOK()){
+      return Promise.resolve({ app: "important-links", version: 1, plain: true, exportedAt: payload.exportedAt, entries: payload.entries });
+    }
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var bytes = new TextEncoder().encode(JSON.stringify(payload));
+    return deriveKey(pw, salt).then(function(key){
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, bytes);
+    }).then(function(ct){
+      return {
+        app: "important-links", version: 2, enc: "AES-GCM/PBKDF2-150k",
+        exportedAt: new Date().toISOString(),
+        salt: b64enc(salt), iv: b64enc(iv), data: b64enc(ct)
+      };
+    });
+  }
+  function decryptBackup(obj, pw){
+    var salt = b64dec(obj.salt), iv = b64dec(obj.iv), ct = b64dec(obj.data);
+    return deriveKey(pw, salt).then(function(key){
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+    }).then(function(pt){
+      return JSON.parse(new TextDecoder().decode(pt));
+    });
+  }
+
+  function buildExportEntries(){
+    return Promise.all(items.map(function(it){
       return Promise.all((it.files || []).map(function(f){
         return blobToDataURL(f.blob).then(function(d){ return { name: f.name, size: f.size, type: f.type, data: d }; });
       })).then(function(files){
@@ -989,20 +1303,82 @@ footer .dash{opacity:.5;margin:0 6px}
           };
         });
       });
-    })).then(function(payload){
-      var out = { app: "important-links", version: 1, exportedAt: new Date().toISOString(), entries: payload };
-      var blob = new Blob([JSON.stringify(out)], { type: "application/json" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "important-links-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-      toast("Backup download ho gaya", "ok");
-    }).catch(function(){ toast("Backup fail hua", "bad"); });
+    }));
+  }
+
+  function downloadBlob(blob, filename){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  document.getElementById("btnExport").addEventListener("click", function(){
+    if (!adminOn()){ toast("Pehle Admin login kariye", "bad"); return; }
+    if (!items.length){ toast("Kuch export karne ko nahi hai", "bad"); return; }
+
+    askPassword({
+      title: "Backup password",
+      sub: "ENCRYPTED DOWNLOAD",
+      label: "Backup file ka password",
+      hint: "Ye site/admin password se ALAG rakhiye. Backup file isi password se encrypt hoti hai — import ke waqt yahi password maangega. Bhool gaye to backup restore nahi hoga.",
+      confirm: true
+    }).then(function(pw){
+      if (pw === null) return;
+      toast("Backup ban raha hai…");
+      buildExportEntries().then(function(entries){
+        return encryptBackup({ app: "important-links", version: 1, exportedAt: new Date().toISOString(), entries: entries }, pw);
+      }).then(function(out){
+        var blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+        downloadBlob(blob, "researchworkbook-backup-" + new Date().toISOString().slice(0, 10) + ".enc.json");
+        toast("Encrypted backup download ho gaya", "ok");
+      }).catch(function(){ toast("Backup fail hua", "bad"); });
+    });
   });
 
   var importFile = document.getElementById("importFile");
-  document.getElementById("btnImport").addEventListener("click", function(){ importFile.click(); });
+  document.getElementById("btnImport").addEventListener("click", function(){
+    if (!adminOn()){ toast("Pehle Admin login kariye", "bad"); return; }
+    importFile.click();
+  });
+
+  function restoreEntries(list){
+    if (!confirm("Import me " + list.length + " entries mile. Ye add/merge honge. Continue?")) return;
+    Promise.all(list.map(function(e){
+      return Promise.all((e.files || []).map(function(f){
+        return fetch(f.data).then(function(r){ return r.blob(); }).then(function(b){
+          return { name: f.name, size: f.size || b.size, type: f.type || b.type, blob: b };
+        });
+      })).then(function(files){
+        var w = e.webFile
+          ? fetch(e.webFile.data).then(function(r){ return r.blob(); }).then(function(b){
+              return { name: e.webFile.name, size: e.webFile.size || b.size, type: e.webFile.type || b.type, blob: b };
+            })
+          : Promise.resolve(null);
+        return w.then(function(webFile){
+          var lk = (e.lock && e.lock.on && e.lock.hash)
+            ? { on: true, hash: e.lock.hash, hint: e.lock.hint || "" }
+            : null;
+          return {
+            id: uid(), name: e.name, url: e.url || "", webUrl: e.webUrl || "", note: e.note || "",
+            files: files, webFile: webFile, lock: lk,
+            createdAt: e.createdAt || Date.now(), updatedAt: e.updatedAt || Date.now()
+          };
+        });
+      });
+    })).then(function(fresh){
+      return fresh.reduce(function(p, item){
+        return p.then(function(){
+          return dbPut(item).catch(function(){}).then(function(){ items.push(item); });
+        });
+      }, Promise.resolve());
+    }).then(function(){
+      render();
+      toast(list.length + " entries import ho gayi", "ok");
+    }).catch(function(){ toast("Import fail hua", "bad"); });
+  }
+
   importFile.addEventListener("change", function(){
     var file = importFile.files && importFile.files[0];
     importFile.value = "";
@@ -1010,45 +1386,32 @@ footer .dash{opacity:.5;margin:0 6px}
     var fr = new FileReader();
     fr.onload = function(){
       var data;
-      try{ data = JSON.parse(fr.result); }catch(e){ toast("Galat JSON file", "bad"); return; }
-      var list = data && data.entries;
-      if (!Array.isArray(list)){ toast("Backup file samajh nahi aayi", "bad"); return; }
-      if (!confirm("Import me " + list.length + " entries mile. Ye add/merge honge. Continue?")) return;
+      try{ data = JSON.parse(fr.result); }catch(e){ toast("Galat backup file", "bad"); return; }
 
-      Promise.all(list.map(function(e){
-        return Promise.all((e.files || []).map(function(f){
-          return fetch(f.data).then(function(r){ return r.blob(); }).then(function(b){
-            return { name: f.name, size: f.size || b.size, type: f.type || b.type, blob: b };
-          });
-        })).then(function(files){
-          var w = e.webFile
-            ? fetch(e.webFile.data).then(function(r){ return r.blob(); }).then(function(b){
-                return { name: e.webFile.name, size: e.webFile.size || b.size, type: e.webFile.type || b.type, blob: b };
-              })
-            : Promise.resolve(null);
-          return w.then(function(webFile){
-            /* backup me sirf password ka hash hota hai — wahi hash wapas rakha jata hai,
-               isliye same password se unlock chalta rehta hai */
-            var lk = (e.lock && e.lock.on && e.lock.hash)
-              ? { on: true, hash: e.lock.hash, hint: e.lock.hint || "" }
-              : null;
-            return {
-              id: uid(), name: e.name, url: e.url || "", webUrl: e.webUrl || "", note: e.note || "",
-              files: files, webFile: webFile, lock: lk,
-              createdAt: e.createdAt || Date.now(), updatedAt: e.updatedAt || Date.now()
-            };
-          });
-        });
-      })).then(function(fresh){
-        return fresh.reduce(function(p, item){
-          return p.then(function(){
-            return dbPut(item).catch(function(){}).then(function(){ items.push(item); });
-          });
-        }, Promise.resolve());
-      }).then(function(){
-        render();
-        toast(list.length + " entries import ho gayi", "ok");
-      }).catch(function(){ toast("Import fail hua", "bad"); });
+      /* plain (old / no-crypto) backup */
+      if (data && Array.isArray(data.entries) && !data.enc){
+        restoreEntries(data.entries);
+        return;
+      }
+      if (!data || !data.enc || !data.data){
+        toast("Backup file samajh nahi aayi", "bad");
+        return;
+      }
+      if (!cryptoOK()){ toast("Is browser me decryption support nahi hai", "bad"); return; }
+
+      askPassword({
+        title: "Backup password",
+        sub: "DECRYPT BACKUP FILE",
+        label: "Backup file ka password",
+        hint: "Wahi password daaliye jo backup banate waqt set kiya tha."
+      }).then(function(pw){
+        if (pw === null) return;
+        decryptBackup(data, pw).then(function(payload){
+          var list = payload && payload.entries;
+          if (!Array.isArray(list)){ toast("Backup khaali ya kharab hai", "bad"); return; }
+          restoreEntries(list);
+        }).catch(function(){ toast("Galat password — backup khula nahi", "bad"); });
+      });
     };
     fr.readAsText(file);
   });
@@ -1088,6 +1451,7 @@ footer .dash{opacity:.5;margin:0 6px}
   /* ---------------- boot ---------------- */
   var visitsLoaded = false;
   function boot(){
+    paintAdmin();
     if (!visitsLoaded){ visitsLoaded = true; loadVisitors(); }
     dbAll().then(function(rows){
       items = rows || [];
