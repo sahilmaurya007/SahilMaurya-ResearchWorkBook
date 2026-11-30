@@ -134,6 +134,7 @@ a:hover{text-decoration:underline}
   padding:8px 10px;background:#f8fbfd;font-size:12.5px;
 }
 .file:hover{background:#eff6fb}
+.file{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .file .ext{
   flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#fff;
   background:var(--cyan);border-radius:5px;padding:3px 5px;
@@ -310,6 +311,7 @@ footer .dash{opacity:.5;margin:0 6px}
         <div class="chip"><b id="statFiles">0</b>Documents</div>
         <div class="chip"><b id="statWeb">0</b>Websites</div>
         <div class="chip"><b id="statLock">0</b>Protected</div>
+        <div class="chip"><b id="statVisitors">&mdash;</b>Visitors</div>
       </div>
     </div>
   </section>
@@ -342,7 +344,7 @@ footer .dash{opacity:.5;margin:0 6px}
 
   <footer>
     <b>Important Links</b> — Sahil Maurya <span class="dash">|</span> Research Scholar, SCEE
-    <br>Data is saved locally in this browser (IndexedDB). Use <b>Backup</b> to download a safety copy.
+    <br>Documents open in a new tab for <b>viewing only</b>. Data is saved locally in this browser (IndexedDB) — use <b>Backup</b> for a safety copy.
   </footer>
 </div>
 
@@ -374,7 +376,7 @@ footer .dash{opacity:.5;margin:0 6px}
       <div class="field">
         <label><span class="stepn">3</span> Documents — PDF / README / DOC / DOCX</label>
         <input id="fFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.rtf,.odt,.csv,.xls,.xlsx,.ppt,.pptx,.zip,.json,.html,.htm,application/pdf,text/*">
-        <p class="hint">Ek file upload kijiye ya ek saath 3 — jitni upload karenge, sabhi save rahengi.</p>
+        <p class="hint">Ek file upload kijiye ya ek saath 3 — sabhi save rahengi aur card par sirf <b>view</b> (open) hongi, download nahi.</p>
         <div class="picked" id="pickedFiles"></div>
       </div>
 
@@ -382,7 +384,7 @@ footer .dash{opacity:.5;margin:0 6px}
       <div class="field">
         <label><span class="stepn">4</span> Website (link, ya index.html file)</label>
         <input id="fWeb" type="text" placeholder="https://sahilmaurya.github.io/…" inputmode="url">
-        <p class="hint" style="margin-bottom:8px">Neeche se <b>index.html</b> bhi attach kar sakte hain — click karne par site khul jayegi.</p>
+        <p class="hint" style="margin-bottom:8px">Neeche se <b>index.html</b> attach karne par card ka <b>Website &#8599;</b> button wahi file kholta hai (file ka naam card par nahi dikhega).</p>
         <input id="fWebFile" type="file" accept=".html,.htm,text/html">
         <div class="picked" id="pickedWeb"></div>
       </div>
@@ -657,22 +659,26 @@ footer .dash{opacity:.5;margin:0 6px}
         return;
       }
 
+      /* documents = VIEW ONLY (new tab, no download attribute) */
       var fileHtml = "";
       (it.files || []).forEach(function(f, fi){
-        fileHtml += '<a class="file" href="' + blobUrl(it.id + ":f" + fi, f.blob) + '" download="' + esc(f.name) + '">' +
+        var isPdf = /\.pdf$/i.test(f.name || "");
+        var url = blobUrl(it.id + ":f" + fi, f.blob) + (isPdf ? "#toolbar=0&navpanes=0" : "");
+        fileHtml += '<a class="file" href="' + url + '" target="_blank" rel="noopener" title="View ' + esc(f.name) + '">' +
             '<span class="ext">' + esc(ext(f.name)) + '</span>' +
-            '<span class="fname" title="' + esc(f.name) + '">' + esc(f.name) + '</span>' +
+            '<span class="fname">' + esc(f.name) + '</span>' +
             '<span class="fsize">' + fsize(f.size) + '</span>' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1769aa" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1769aa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>' +
           '</a>';
       });
 
-      var webHtml = "";
+      /* website: agar index.html attach hai to wahi khulega, naam chip nahi dikhega */
+      var webBtn = "";
       if (it.webFile && it.webFile.blob){
-        webHtml += '<a class="file" href="' + blobUrl(it.id + ":w", it.webFile.blob) + '" target="_blank" rel="noopener">' +
-            '<span class="ext" style="background:#1769aa">HTML</span>' +
-            '<span class="fname" title="' + esc(it.webFile.name) + '">' + esc(it.webFile.name) + '</span>' +
-            '<span class="fsize">open</span></a>';
+        webBtn = '<a class="btn sm primary" href="' + blobUrl(it.id + ":w", it.webFile.blob) + '" target="_blank" rel="noopener">Website &#8599;</a>';
+        if (it.webUrl) webBtn += '<a class="btn sm" href="' + esc(it.webUrl) + '" target="_blank" rel="noopener">Site link &#8599;</a>';
+      } else if (it.webUrl){
+        webBtn = '<a class="btn sm primary" href="' + esc(it.webUrl) + '" target="_blank" rel="noopener">Website &#8599;</a>';
       }
 
       card.innerHTML =
@@ -687,10 +693,10 @@ footer .dash{opacity:.5;margin:0 6px}
         (it.note ? '<p class="note">' + esc(it.note) + '</p>' : '') +
         (it.url ? '<span class="pill">OFFICIAL LINK</span>' : '') +
         ((it.webUrl || it.webFile) ? '<span class="pill web">WEBSITE</span>' : '') +
-        (fileHtml || webHtml ? '<div class="files">' + fileHtml + webHtml + '</div>' : '') +
+        (fileHtml ? '<div class="files">' + fileHtml + '</div>' : '') +
         '<div class="card-actions">' +
-          (it.url ? '<a class="btn sm primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">Official link &#8599;</a>' : '') +
-          (it.webUrl ? '<a class="btn sm" href="' + esc(it.webUrl) + '" target="_blank" rel="noopener">Website &#8599;</a>' : '') +
+          (it.url ? '<a class="btn sm' + (webBtn ? '' : ' primary') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener">Official link &#8599;</a>' : '') +
+          webBtn +
           (isEntryProtected(it) ? '<button class="btn sm ghost" data-lockagain="' + it.id + '" type="button">Lock now</button>' : '') +
         '</div>';
 
@@ -726,6 +732,14 @@ footer .dash{opacity:.5;margin:0 6px}
     if (!b) return;
     if (b.dataset.edit) openModal(b.dataset.edit);
     else if (b.dataset.del) removeItem(b.dataset.del);
+  });
+
+  /* documents ko right-click / drag se bachao (view-only feel) */
+  gridEl.addEventListener("contextmenu", function(ev){
+    if (ev.target.closest(".file")){ ev.preventDefault(); toast("Documents view-only hain — sirf khul kar padhein", "bad"); }
+  });
+  gridEl.addEventListener("dragstart", function(ev){
+    if (ev.target.closest(".file")) ev.preventDefault();
   });
 
   gridEl.addEventListener("keydown", function(ev){
@@ -1039,8 +1053,42 @@ footer .dash{opacity:.5;margin:0 6px}
     fr.readAsText(file);
   });
 
+  /* ---------------- visitor counter ---------------- */
+  var VISIT_NS = "sahilmaurya007", VISIT_KEY = "researchworkbook";
+  function paintVisitors(n){
+    var el = document.getElementById("statVisitors");
+    if (!el) return;
+    el.textContent = (typeof n === "number" && isFinite(n)) ? n.toLocaleString("en-IN") : "\u2014";
+  }
+  function loadVisitors(){
+    var counted = false;
+    try{ counted = sessionStorage.getItem("iml_visit_counted") === "1"; }catch(e){}
+
+    /* local fallback (agar counter service block ho) */
+    var local = 0;
+    try{ local = parseInt(localStorage.getItem("iml_local_visits") || "0", 10) || 0; }catch(e){}
+    if (!counted){
+      local += 1;
+      try{ localStorage.setItem("iml_local_visits", String(local)); }catch(e){}
+    }
+    paintVisitors(local);
+
+    var action = counted ? "get" : "hit";
+    fetch("https://abacus.jasoncameron.dev/" + action + "/" + VISIT_NS + "/" + VISIT_KEY, { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error("http")); })
+      .then(function(d){
+        if (d && typeof d.value === "number"){
+          paintVisitors(d.value);
+          try{ sessionStorage.setItem("iml_visit_counted", "1"); }catch(e){}
+        }
+      })
+      .catch(function(){ /* offline / blocked: local count hi dikhega */ });
+  }
+
   /* ---------------- boot ---------------- */
+  var visitsLoaded = false;
   function boot(){
+    if (!visitsLoaded){ visitsLoaded = true; loadVisitors(); }
     dbAll().then(function(rows){
       items = rows || [];
       render();
